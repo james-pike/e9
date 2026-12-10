@@ -96,10 +96,15 @@ export default component$(() => {
           the background above and into the section that follows below. */}
       <div class="pointer-events-none relative z-10 w-full">
         <img
-          src="/turtle.webp"
+          // Pre-cropped (sky/road trimmed) and served at the size the screen
+          // needs, so it arrives with the rest of the first screen.
+          src="/images/turtle-1280.webp"
+          srcset="/images/turtle-640.webp 640w, /images/turtle-960.webp 960w, /images/turtle-1280.webp 1280w, /images/turtle-1920.webp 1920w"
+          sizes="(min-width: 1280px) 1280px, 100vw"
           alt="Hand-painted turtle mural"
           width="1920"
-          height="1440"
+          height="1094"
+          {...{ fetchpriority: "high" }}
           // Below lg the band's height follows its width (aspect ratio) so the
           // crop stays the same on every phone/tablet: phones show nearly the
           // whole wall, tablets trim more sky and road. Desktop keeps 24rem.
@@ -107,6 +112,10 @@ export default component$(() => {
           style={{
             // Bias the crop upward so the lead turtle's head isn't clipped.
             objectPosition: "center 42%",
+            // Tiny blurred stand-in shown until the photo itself has loaded.
+            backgroundImage: "url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZACdMoCGchhjj78AgaCIt7DPG4AAzfDvlH7yOZmfO6oY3UD8dehdSd7Ox1nrUfbHZXYTA5fT3CwQ1dsdolrN63a/ka4cXli91w3O70qiBV2oj9DuCUAyT8JlHR2NuJxFZurXGOeru7Y3xzwV01GzXAjmivDCOm5+ZnYvHNFsI5Tek0DUlOUmAAA=)",
+            backgroundSize: "cover",
+            backgroundPosition: "center 42%",
             maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
             WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
           }}
