@@ -7,10 +7,12 @@ export default component$(() => {
 
   return (
     <div class="p-5 md:px-8 lg:px-16 max-w-[120rem] md:mx-auto">
-      <div id="events" class="text-center mt-12 mb-12">
-        <p class="text-xl md:text-2xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto mb-8">
-          Book Private & Corporate Events
-        </p>
+      <div id="events" class="text-center mt-12 mb-12 lg:mb-0">
+        <h2 class="mb-8 font-bold !text-4xl md:!text-4.5xl">
+          <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
+            Book Private &amp; Corporate Events
+          </span>
+        </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {/* Corporate */}
@@ -18,7 +20,7 @@ export default component$(() => {
             href="mailto:hello@earthenvessels.ca"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden"
+            class="group flex flex-col text-left backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden"
           >
             <div class="h-48 w-full overflow-hidden">
               <img
@@ -36,7 +38,7 @@ export default component$(() => {
                   Book
                 </span>
               </div>
-              <p class="text-sm md:text-base text-primary-700 dark:text-primary-300 line-clamp-4">
+              <p class="text-sm md:text-base text-primary-700 dark:text-primary-300">
                 We offer creative, hands-on clay experiences designed to foster connection, reflection, and collaboration. Perfect for corporate retreats or staff appreciation gatherings. Contact us to discuss what might work for your group.
               </p>
             </div>
@@ -47,7 +49,7 @@ export default component$(() => {
             href="mailto:hello@earthenvessels.ca"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex flex-col backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden"
+            class="group flex flex-col text-left backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden"
           >
             <div class="h-48 w-full overflow-hidden">
               <img
@@ -66,7 +68,7 @@ export default component$(() => {
                   Book
                 </span>
               </div>
-              <p class="text-sm md:text-base text-primary-700 dark:text-primary-300 line-clamp-4">
+              <p class="text-sm md:text-base text-primary-700 dark:text-primary-300">
                 Celebrate life's special moments. Gather around our large creative table to celebrate one another, play, and make something beautiful together. Think about hosting your next birthday, book club, family gathering or evening out with friends at earthen vessels. Contact us to discuss the opportunities!
               </p>
             </div>

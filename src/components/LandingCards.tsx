@@ -25,7 +25,7 @@ We acknowledge that earthen vessels is on the traditional unceded territory of t
   return (
     <section class="relative overflow-hidden py-14 md:py-16 shadow-sm">
       
-      <div class="relative max-w-[120rem] mx-auto px-5 md:px-8 lg:px-12">
+      <div class="relative max-w-[120rem] mx-auto px-5 md:px-8 lg:px-16">
          <h1 class="!text-4xl md:!text-5xl text-center xdxd font-bold mb-10">
             <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
               All Are Welcome
@@ -36,19 +36,19 @@ We acknowledge that earthen vessels is on the traditional unceded territory of t
           {cards.map((card, index) => (
            <div
   key={index}
-  class="flex flex-col md:flex-row bg-white/30 items-center rounded-lg shadow-sm overflow-hidden"
+  class="flex flex-col md:flex-row bg-white/30 items-center rounded-2xl shadow-sm overflow-hidden"
 >
   {/* Image */}
-  <div class="w-full md:w-1/2 h-32 md:h-64">
+  <div class="w-full md:w-1/2 h-32 md:h-64 p-2">
     <img
       src={card.image}
       alt={card.title}
-      class="w-full h-full object-cover pt-2 px-2"
+      class="w-full h-full object-cover rounded-xl"
     />
   </div>
 
   {/* Text */}
-  <div class="w-full md:w-1/2 p-2  md:text-left">
+  <div class="w-full md:w-1/2 p-2 md:px-6 md:py-4 md:text-left">
     <p class="text-md md:text-lg  text-gray-700">
       {card.text}
     </p>

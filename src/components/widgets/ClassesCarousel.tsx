@@ -104,8 +104,6 @@ export default component$(() => {
     isPlaying.value = true;
   });
 
-  // Shared button style for perfect consistency
-  const bookButtonClass = "shrink-0 min-w-[90px] px-4 py-1.5 text-sm font-medium text-white text-center bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg hover:from-primary-700 hover:to-primary-800 transition-all duration-200 whitespace-nowrap";
 
   // Arrow button styles - now for bottom placement
   const arrowButtonClass = "w-10 h-10 flex items-center justify-center rounded-full bg-white/80 hover:bg-white shadow-lg transition-all duration-200 opacity-75 hover:opacity-100 disabled:opacity-30 disabled:cursor-not-allowed text-primary-600";
@@ -146,30 +144,35 @@ export default component$(() => {
           >
             <Carousel.Scroller class="carousel-scroller">
               {workshops.value.map((workshop) => (
-                <Carousel.Slide key={workshop.id} class="h-auto">
+                <Carousel.Slide key={workshop.id} class="h-auto self-start">
                   <a
                     href={workshop.url || "https://bookeo.com/earthenvessels"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group flex flex-col h-full backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden block"
+                    class="group flex flex-col overflow-hidden rounded-2xl border-2 border-primary-200 bg-white/45 shadow-md backdrop-blur-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-secondary-200 hover:bg-white/60 hover:shadow-xl dark:border-secondary-700"
                   >
-                    <img
-                      src={workshop.image}
-                      class="w-full h-40 object-cover transition-transform duration-300 group-hover:scale-105"
-                      alt={workshop.name}
-                    />
-                    <div class="flex flex-col flex-1 p-4">
-                      <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-lg font-bold text-secondary-900 dark:text-secondary-100 line-clamp-2 flex-1 pr-3">
-                          {workshop.name}
-                        </h3>
-                        <span class={bookButtonClass}>
+                    {/* Photo, with a soft shade at its base so it settles into the card */}
+                    <div class="relative h-44 overflow-hidden">
+                      <img
+                        src={workshop.image}
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        alt={workshop.name}
+                      />
+                      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/20 to-transparent" aria-hidden="true"></div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                      <h3 class="text-xl font-bold leading-snug text-secondary-900 dark:text-secondary-100 line-clamp-2">
+                        {workshop.name}
+                      </h3>
+                      <p class="mt-2 flex-1 text-sm leading-relaxed text-primary-700 dark:text-primary-300 line-clamp-5 md:text-base">
+                        {workshop.description}
+                      </p>
+                      {/* Footer: the booking action */}
+                      <div class="mt-3.5 flex items-center justify-end">
+                        <span class="min-w-[90px] rounded-lg bg-gradient-to-r from-primary-500 to-primary-600 px-4 py-1.5 text-center text-sm font-medium text-white shadow-sm transition-all duration-200 group-hover:from-primary-700 group-hover:to-primary-800">
                           Book
                         </span>
                       </div>
-                      <p class="text-sm md:text-base text-primary-700 dark:text-primary-300 line-clamp-4 flex-1">
-                        {workshop.description}
-                      </p>
                     </div>
                   </a>
                 </Carousel.Slide>

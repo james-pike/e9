@@ -45,7 +45,7 @@ export default component$(() => {
     "inline-flex items-center gap-2 rounded-xl bg-secondary-500 px-5 py-2.5 font-medium text-white shadow-sm transition-all duration-300 hover:bg-secondary-600 hover:shadow-md";
 
   return (
-    <div class="px-1">
+    <div>
       {/* Header */}
       <div class="mt-0 mb-6">
         <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
