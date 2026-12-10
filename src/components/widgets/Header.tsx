@@ -129,13 +129,13 @@ export default component$(() => {
       {(hasBannerMessages.value ?? false) && (
         <div
           class={`
-            bg-primary-200/70 max-w-7xl md:mx-auto px-0.5
+            bg-primary-200/70 px-0.5 lg:mx-10
              shadow-sm
             transition-[height,padding,opacity] duration-150 ease-in-out
             ${store.showBanner ? 'h-auto py-0.5 opacity-100' : 'h-0 py-0 opacity-0 overflow-hidden'}
           `}
         >
-          <div class="mx-auto px-0 md:px-6 max-w-7xl shadow-sm">
+          <div class="mx-auto px-0 md:px-6 max-w-[120rem] shadow-sm">
             <div class="flex items-center justify-between gap-2">
               <div class="flex-1 min-w-0 overflow-hidden">
                 {/* Mobile: Scrolling text */}
@@ -230,7 +230,7 @@ export default component$(() => {
       <header
         id="header"
         class={`
-          sticky top-0 z-40 flex-none mx-auto max-w-7xl border-primary-200 shadow-sm
+          sticky top-0 z-40 flex-none mx-auto lg:mx-10 border-primary-200 shadow-sm
           md:backdrop-blur-sm
           transition-[background-color] duration-300 ease-in-out
           ${store.isScrolling
@@ -252,45 +252,35 @@ export default component$(() => {
         }}
       >
         <div class="absolute inset-0" aria-hidden="true"></div>
-        <div class="relative text-default py-1 pb-1.5 lg:p-1 px-2 lg:px-6 mx-auto w-full lg:flex lg:justify-between max-w-7xl">
+        <div class="relative text-default py-1 pb-1.5 lg:p-1 px-2 lg:pl-6 lg:pr-1 mx-auto w-full lg:flex lg:justify-between lg:min-h-[3.75rem] max-w-[120rem]">
           <div class="mr-auto rtl:mr-0 rtl:ml-auto flex justify-between">
             <a class="flex items-center pb-1" href="/">
               <div style={{ width: "100px", height: "40px", position: "relative" }}>
-                <img
-                  src={isHomeRoute ? "/images/logo2-cropped.svg" : "/images/logo22.svg"}
-                  alt={isHomeRoute ? "Logo Cropped" : "Logo"}
-                  class={{
-                    "absolute top-1 left-1 object-contain": true,
-                    "w-[40px] h-[40px]": isHomeRoute,
-                    "w-[100px] h-[40px]": !isHomeRoute,
-                  }}
-                  style={{ display: isInitialized.value ? "none" : "block" }}
-                />
-                {isInitialized.value && (
-                  <>
-                    {store.isMobile && isHomeRoute && (
-                      <img
-                        src="/images/logo2-cropped.svg"
-                        alt="Logo Cropped"
-                        class={{
-                          "absolute top-1 left-1 w-[40px] h-[40px] object-contain transition-all duration-500 ease-in-out": true,
-                          "opacity-100 translate-x-0": !store.isScrolling,
-                          "opacity-0 translate-x-full": store.isScrolling,
-                        }}
-                      />
-                    )}
-                    <img
-                      src="/images/logo22.svg"
-                      alt="Logo"
-                      class={{
-                        "absolute top-1 -left-1 w-[100px] h-[40px] object-contain": true,
-                        "transition-all duration-500 ease-in-out": store.isMobile && isHomeRoute,
-                        "opacity-0 -translate-x-full": store.isMobile && isHomeRoute && !store.isScrolling,
-                        "opacity-100 translate-x-0": !store.isMobile || !isHomeRoute || store.isScrolling,
-                      }}
-                    />
-                  </>
+                {/* Which logo shows is decided by CSS breakpoints, so the server-
+                    rendered header is already correct on first paint — no logo
+                    swap or nudge once the page's scripts start. Only the phone
+                    home-page scroll animation is driven by script. */}
+                {isHomeRoute && (
+                  <img
+                    src="/images/logo2-cropped.svg"
+                    alt="Logo Cropped"
+                    class={{
+                      "absolute top-1 left-1 w-[40px] h-[40px] object-contain transition-all duration-500 ease-in-out md:hidden": true,
+                      "opacity-100 translate-x-0": !store.isScrolling,
+                      "opacity-0 translate-x-full": store.isScrolling,
+                    }}
+                  />
                 )}
+                <img
+                  src="/images/logo22.svg"
+                  alt="Logo"
+                  class={{
+                    "absolute top-1 -left-1 w-[100px] h-[40px] object-contain": true,
+                    "transition-all duration-500 ease-in-out md:transition-none md:!opacity-100 md:!translate-x-0": isHomeRoute,
+                    "opacity-0 -translate-x-full": isHomeRoute && !store.isScrolling,
+                    "opacity-100 translate-x-0": isHomeRoute && store.isScrolling,
+                  }}
+                />
               </div>
             </a>
             <div class="flex items-center lg:hidden gap-2">

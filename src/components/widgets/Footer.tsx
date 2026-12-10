@@ -98,7 +98,7 @@ export default component$(() => {
       {/* Gradient background */}
       <div class="absolute inset-0 bg-gradient-to-br from-primary-100/10 via-tertiary-50/15 to-secondary-50/50" aria-hidden="true"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 md:mr-4 sm:px-6 md:px-8">
+      <div class="relative max-w-[120rem] mx-auto px-4 md:mr-4 xl:mr-auto sm:px-6 md:px-8">
         <div class="grid grid-cols-12 gap-4 gap-y-4 sm:gap-4 py-8 md:pt-12 md:pb-2">
           {/* First Column: Logo, Description, Newsletter */}
           <div class="col-span-12 lg:col-span-5 md:pr-8">

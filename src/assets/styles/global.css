@@ -2,6 +2,25 @@
 @tailwind base;
 @tailwind utilities;
 
+/* Self-hosted fonts (preloaded in root.tsx). font-display: block means text
+   is never shown in a fallback font and then swapped. */
+@font-face {
+  font-family: "Della Respira";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/della-respira-latin.woff2") format("woff2");
+}
+/* Dancing Script is registered at 700 only: .xdxd asks for 600, which resolves
+   to this bold cut — the same weight the site has always rendered. */
+@font-face {
+  font-family: "Dancing Script";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("/fonts/dancing-script-latin.woff2") format("woff2");
+}
+
  /* Set Della Respira as default font for body */
   body {
     font-family: "Della Respira", serif;

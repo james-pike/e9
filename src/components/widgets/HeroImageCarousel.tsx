@@ -38,7 +38,7 @@ export default component$((props: { fill?: boolean }) => {
 
   return (
     <div
-      class={`relative cursor-pointer overflow-hidden ${fill ? 'h-full w-full' : `w-full ${heightClass}`}`}
+      class={`relative overflow-hidden ${fill ? 'h-full w-full' : `w-full ${heightClass}`}`}
       onMouseEnter$={() => {
         paused.value = true;
       }}
@@ -82,10 +82,9 @@ export default component$((props: { fill?: boolean }) => {
       {/* Pagination dots, overlaid on the image */}
       <div
         class="absolute bottom-3 z-10 flex gap-2 rounded-full bg-black/25 px-3 py-1.5 backdrop-blur-sm"
-        // Fill (desktop): the carousel shares the max-w-7xl right edge with the
-        // content below, so a 4rem inset (= that content's lg:px-16) lines the
-        // dots up with the panel's right edge.
-        style={fill ? { right: '4rem' } : { right: '1rem' }}
+        // Fill (desktop): inset from the frame's right edge, lined up with the
+        // end of the header menu.
+        style={fill ? { right: '2.5rem' } : { right: '1rem' }}
       >
         {images.map((_, i) => (
           <button

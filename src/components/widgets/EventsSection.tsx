@@ -6,7 +6,7 @@ export default component$(() => {
     "shrink-0 min-w-[90px] px-4 py-1.5 text-sm font-medium text-white text-center bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg hover:from-primary-700 hover:to-primary-800 transition-all duration-200 whitespace-nowrap";
 
   return (
-    <div class="p-5 md:px-8 lg:px-16 max-w-7xl md:mx-auto">
+    <div class="p-5 md:px-8 lg:px-16 max-w-[120rem] md:mx-auto">
       <div id="events" class="text-center mt-12 mb-12">
         <p class="text-xl md:text-2xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto mb-8">
           Book Private & Corporate Events

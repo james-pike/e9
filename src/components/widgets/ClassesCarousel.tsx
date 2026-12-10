@@ -112,7 +112,7 @@ export default component$(() => {
 
   return (
     <>
-      <div class="p-5 mt-6 lg:mt-8 md:px-8 lg:px-16 max-w-7xl md:mx-auto">
+      <div class="p-5 mt-6 lg:mt-8 md:px-8 lg:px-16 max-w-[120rem] md:mx-auto">
        <div class="relative rounded-3xl border-2 border-primary-100 bg-white/40 p-5 backdrop-blur-sm dark:border-primary-800/50 dark:bg-gray-800/30 md:p-8">
         {/* Header */}
         <div class="mt-0 mb-8 text-center">

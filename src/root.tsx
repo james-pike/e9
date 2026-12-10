@@ -13,31 +13,11 @@ export default component$(() => {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="manifest" href="/manifest.json" />
-        {/* Preload Dancing Script weight 400 only */}
-        <link
-          rel="preload"
-          href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400&display=block"
-          as="style"
-        />
-        {/* Load all Dancing Script weights as stylesheet */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;700&display=block"
-          rel="stylesheet"
-        />
-        {/* Define font-face for weight 400 with font-display: block */}
-        <style>
-          {`
-            @font-face {
-              font-family: 'Dancing Script';
-              font-style: normal;
-              font-weight: 600;
-              src: url('https://fonts.gstatic.com/s/dancingscript/v24/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSo3Sup5.ttf') format('truetype');
-              font-display: block;
-            }
-          `}
-        </style>
-        {/* Load Della Respira normally */}
-        <link href="https://fonts.googleapis.com/css2?family=Della+Respira&display=swap" rel="stylesheet" />
+        {/* Fonts are self-hosted (declared in global.css) and preloaded here so
+            text paints once, already in the right typeface — no fallback-font
+            flash on first load, and no extra connections to Google Fonts. */}
+        <link rel="preload" href="/fonts/della-respira-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/dancing-script-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <RouterHead />
         <ServiceWorkerRegister />
         {/* Image preloads with correct types */}
@@ -49,7 +29,7 @@ export default component$(() => {
       </head>
       <body class="bg-primary-50 dark:bg-primary-950 antialiased">
         <Header />
-        <div class="relative md:border-x mx-auto max-w-7xl overflow-x-hidden" style={{ contain: "layout style" }}>
+        <div class="relative mx-auto overflow-x-hidden md:border-x lg:mx-10" style={{ contain: "layout style" }}>
 
           {/* Background layers - GPU promoted to prevent scroll repaints */}
           <div class="absolute inset-0 z-[-1] bg-watercolor-texture opacity-50 bg-secondary-100/50 bg-layer-fixed" aria-hidden="true"></div>

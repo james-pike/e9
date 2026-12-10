@@ -10,7 +10,11 @@ export default component$(() => {
           half is revealed on scroll. overflow-hidden lives HERE (not on the
           <section>) so the carousel masks clip, but the mural — which extends
           past the fold — is not clipped. */}
-      <div class="relative overflow-hidden lg:h-[30rem]">
+      {/* The cover is a size container: on desktop the message's type and
+          column widths are set in cqw (percent of the cover's width), so the
+          text keeps the same proportion to the empty area left of the photo at
+          any window size or browser zoom instead of creeping over the photo. */}
+      <div class="relative overflow-hidden lg:h-[30rem]" style={{ containerType: "inline-size" }}>
         {/* Desktop: full-bleed background carousel, faded toward the message on the left */}
         <div
           class="absolute inset-y-0 right-0 hidden w-[67%] lg:block"
@@ -27,10 +31,12 @@ export default component$(() => {
 
         {/* Content — pointer-events-none so hover/click pass through to the
             background carousel; re-enabled on the interactive columns. */}
-        <div class="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 py-4 sm:px-10 lg:px-12 lg:py-0">
+        <div class="pointer-events-none relative z-10 mx-auto flex h-full max-w-[120rem] lg:max-w-none items-center px-6 py-4 sm:px-10 lg:pl-0 lg:pr-12 lg:py-0">
           <div class="grid w-full items-center gap-10 lg:grid-cols-2">
-            {/* Left column — wordmark, slogan, invitation */}
-            <div class="pointer-events-auto text-center lg:max-w-[26rem] lg:pl-2 lg:text-left">
+            {/* Left column — wordmark, slogan, invitation. On desktop its left
+                padding centres the text in the empty third beside the photo
+                (equal space to the page edge and to the photo). */}
+            <div class="pointer-events-auto text-center lg:max-w-[33cqw] lg:pl-[max(3.5cqw,calc((33cqw-24rem)/2))] lg:text-left">
               {/* Logo (mobile/tablet) */}
               <img
                 src="/images/logo22.svg"
@@ -38,19 +44,19 @@ export default component$(() => {
                 class="mx-auto mb-4 h-36 w-auto md:h-32 lg:hidden"
               />
 
-              <h1 class="-mx-3 px-3 text-5.5xl font-bold tracking-tight lg:text-7xl">
+              <h1 class="-mx-3 px-3 text-5.5xl font-bold tracking-tight lg:text-[length:clamp(2.5rem,4.95cqw,4.5rem)] lg:leading-none">
                 <span class="xdxd bg-gradient-to-r from-secondary-800 via-tertiary-500 to-secondary-800 bg-clip-text text-transparent">
                   earthen vessels
                 </span>
               </h1>
 
-              <h2 class="-mx-3 mt-4 px-3 font-bold !text-2.5xl lg:!text-3xl">
+              <h2 class="-mx-3 mt-4 px-3 font-bold !text-2.5xl lg:!text-[length:clamp(1.125rem,2.06cqw,1.875rem)] lg:!leading-[1.2]">
                 <span class="xdxd bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
                   Listening, Connecting &amp; Creating
                 </span>
               </h2>
 
-              <p class="mx-auto mt-6 max-w-[34rem] text-lg font-light leading-8 text-primary-800 dark:text-primary-200 md:text-xl lg:mx-0 lg:max-w-[23rem]">
+              <p class="mx-auto mt-6 max-w-[34rem] text-lg font-light leading-8 text-primary-800 dark:text-primary-200 md:text-xl lg:mx-0 lg:max-w-[min(25.3cqw,23rem)] lg:text-[length:clamp(0.95rem,1.375cqw,1.25rem)] lg:leading-[1.6]">
                 Here, we gather around clay, to listen deeply to one another, to
                 ourselves, and to the earth as we shape earthen vessels.
               </p>
@@ -61,7 +67,7 @@ export default component$(() => {
                   href="https://bookeo.com/earthenvessels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-primary-400 to-primary-500 px-8 py-3.5 text-lg font-semibold text-white shadow-md ring-1 ring-inset ring-white/15 transition-all duration-200 hover:from-primary-500 hover:to-primary-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-primary-50 sm:w-auto"
+                  class="group inline-flex w-full items-center justify-center gap-2 rounded-[1.25rem] bg-gradient-to-br from-primary-400 to-primary-500 px-8 py-3.5 text-lg font-semibold text-white shadow-md ring-1 ring-inset ring-white/15 transition-all duration-200 hover:from-primary-500 hover:to-primary-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-primary-50 sm:w-auto"
                   aria-label="Book a class"
                 >
                   Book a Class
@@ -107,8 +113,9 @@ export default component$(() => {
           {...{ fetchpriority: "high" }}
           // Below lg the band's height follows its width (aspect ratio) so the
           // crop stays the same on every phone/tablet: phones show nearly the
-          // whole wall, tablets trim more sky and road. Desktop keeps 24rem.
-          class="aspect-[16/9] w-full object-cover sm:aspect-[5/2] lg:aspect-auto lg:h-[24rem]"
+          // whole wall, tablets trim more sky and road. Desktop is 10:3 (24rem
+          // tall at 1280px wide) and grows with the full-width page, capped at 40rem.
+          class="aspect-[16/9] w-full object-cover sm:aspect-[5/2] lg:aspect-[10/3] lg:max-h-[40rem]"
           style={{
             // Bias the crop upward so the lead turtle's head isn't clipped.
             objectPosition: "center 42%",

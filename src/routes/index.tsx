@@ -30,7 +30,7 @@ export default component$(() => {
 
         {/* Upcoming retreats — one container, matching the retreats page's
             Spotlight section wrapper (rounded panel + soft edge mask). */}
-        <div class="relative z-10 p-5 md:px-8 lg:px-16 max-w-7xl md:mx-auto">
+        <div class="relative z-10 p-5 md:px-8 lg:px-16 max-w-[120rem] md:mx-auto">
           <div class="relative rounded-3xl border-2 border-primary-100 bg-white/40 p-5 backdrop-blur-sm dark:border-primary-800/50 dark:bg-gray-800/30 md:p-8">
             <RetreatsSpotlight />
             {/* Soft edge mask so the panel blends into the page */}
