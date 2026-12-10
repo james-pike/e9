@@ -1,4 +1,5 @@
 import { component$, useSignal, useVisibleTask$, useTask$, $ } from '@builder.io/qwik';
+import { E } from "~/components/edit/E";
 import { Carousel } from '@qwik-ui/headless';
 import { useLocation } from "@builder.io/qwik-city";
 import { LuChevronLeft, LuChevronRight } from '@qwikest/icons/lucide';
@@ -116,11 +117,11 @@ export default component$(() => {
         <div class="mt-0 mb-8 text-center">
           <h2 class="!text-4xl md:!text-4.5xl font-bold">
             <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
-              Our Offerings
+              <E id="home.offerings.title" text="Our Offerings" />
             </span>
           </h2>
           <p class="mt-3 text-xl md:text-2xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto">
-            Explore our Classes &amp; Workshops
+            <E id="home.offerings.intro" text="Explore our Classes & Workshops" />
           </p>
         </div>
 

@@ -1,4 +1,5 @@
 import { component$, useSignal, useVisibleTask$, $ } from "@builder.io/qwik";
+import { E } from "~/components/edit/E";
 import { LuArrowRight, LuCalendarDays, LuMapPin } from "@qwikest/icons/lucide";
 
 interface Retreat {
@@ -50,11 +51,11 @@ export default component$(() => {
       <div class="mt-0 mb-6">
         <h2 class="font-bold !text-4xl md:!text-4.5xl">
           <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
-            Upcoming Retreats
+            <E id="retreats.upcoming.title" text="Upcoming Retreats" />
           </span>
         </h2>
         <p class="mt-3 text-primary-700 dark:text-primary-300 max-w-3xl text-xl md:text-2xl">
-          One at a time, in focus — tap a date to bring it forward
+          <E id="retreats.upcoming.intro" text="One at a time, in focus — tap a date to bring it forward" />
         </p>
       </div>
 

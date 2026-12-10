@@ -52,6 +52,9 @@ export default component$(() => {
           <div class="absolute top-5 md:left-[650px] w-[490px] h-[80px] z-[-1] bg-primary-200/30 rounded-full blur-xl animate-float" aria-hidden="true"></div>
           <RouterOutlet />
         </div>
+        {/* In-place text editing: applies saved wording, and gives a signed-in
+            editor the editing bar (sign in at /edit). */}
+        <script src="/site-edit.js" defer></script>
       </body>
     </QwikCityProvider>
   );

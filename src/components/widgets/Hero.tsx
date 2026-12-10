@@ -1,4 +1,5 @@
 import { component$ } from "@builder.io/qwik";
+import { E } from "~/components/edit/E";
 import HeroImageCarousel from "~/components/widgets/HeroImageCarousel";
 
 export default component$(() => {
@@ -50,19 +51,18 @@ export default component$(() => {
 
               <h1 class="-mx-3 px-3 text-5.5xl font-bold tracking-tight lg:text-[length:clamp(2.5rem,4.95cqw,4.5rem)] lg:leading-none">
                 <span class="xdxd bg-gradient-to-r from-secondary-800 via-tertiary-500 to-secondary-800 bg-clip-text text-transparent">
-                  earthen vessels
+                  <E id="home.hero.title" text="earthen vessels" />
                 </span>
               </h1>
 
               <h2 class="-mx-3 mt-4 px-3 font-bold !text-2.5xl lg:!text-[length:clamp(1.125rem,2.06cqw,1.875rem)] lg:!leading-[1.2]">
                 <span class="xdxd bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                  Listening, Connecting &amp; Creating
+                  <E id="home.hero.tagline" text="Listening, Connecting & Creating" />
                 </span>
               </h2>
 
               <p class="mx-auto mt-6 max-w-[34rem] text-lg font-light leading-8 text-primary-800 dark:text-primary-200 md:text-xl lg:mx-0 lg:max-w-[min(25.3cqw,23rem)] lg:text-[length:clamp(0.95rem,1.375cqw,1.25rem)] lg:leading-[1.6]">
-                Here, we gather around clay, to listen deeply to one another, to
-                ourselves, and to the earth as we shape earthen vessels.
+                <E id="home.hero.lead" text="Here, we gather around clay, to listen deeply to one another, to ourselves, and to the earth as we shape earthen vessels." />
               </p>
 
               {/* Action buttons */}
@@ -74,7 +74,7 @@ export default component$(() => {
                   class="group inline-flex w-full items-center justify-center gap-2 rounded-[1.25rem] bg-gradient-to-br from-primary-400 to-primary-500 px-7 py-3 text-[1.0625rem] font-semibold text-white shadow-md ring-1 ring-inset ring-white/15 transition-all duration-200 hover:from-primary-500 hover:to-primary-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-primary-50 sm:w-auto"
                   aria-label="Book a class"
                 >
-                  Book a Class
+                  <E id="home.hero.button" text="Book a Class" />
                   <svg class="h-4 w-4 transform transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                   </svg>

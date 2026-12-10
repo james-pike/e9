@@ -1,4 +1,5 @@
 import { component$, useTask$ } from "@builder.io/qwik";
+import { E } from "~/components/edit/E";
 import { Image } from "@unpic/qwik";
 import { useLocation } from "@builder.io/qwik-city";
 import {
@@ -180,12 +181,10 @@ export default component$(() => {
               Retreats with earthen vessels, in the tradition of
             </p>
             <h1 class="mt-2 text-4xl font-bold leading-[1.08] tracking-tight text-balance md:text-6xl lg:text-[length:clamp(2.1rem,3.9cqw,3.6rem)]">
-              <span class={headingGradient}>The Center for Courage&nbsp;&amp; Renewal</span>
+              <span class={headingGradient}><E id="retreats.hero.title" text={"The Center for Courage\u00a0& Renewal"} /></span>
             </h1>
             <p class="mt-6 max-w-[38rem] text-lg leading-8 text-primary-800 dark:text-primary-200 md:text-xl lg:max-w-[min(38rem,35cqw)]">
-              Quiet retreats for the inner life — space to slow down, listen to the
-              voice within, and remember what matters. Held at our studio and
-              grounded, as always, in the honest company of clay.
+              <E id="retreats.hero.lead" text="Quiet retreats for the inner life — space to slow down, listen to the voice within, and remember what matters. Held at our studio and grounded, as always, in the honest company of clay." />
             </p>
           </div>
 

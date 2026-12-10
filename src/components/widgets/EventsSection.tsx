@@ -1,4 +1,5 @@
 import { component$ } from "@builder.io/qwik";
+import { E } from "~/components/edit/E";
 
 export default component$(() => {
   // Shared button style, kept consistent with the offerings carousel.
@@ -10,7 +11,7 @@ export default component$(() => {
       <div id="events" class="text-center mt-12 mb-12 lg:mb-0">
         <h2 class="mb-8 font-bold !text-4xl md:!text-4.5xl">
           <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
-            Book Private &amp; Corporate Events
+            <E id="home.events.title" text="Book Private & Corporate Events" />
           </span>
         </h2>
 
@@ -32,14 +33,14 @@ export default component$(() => {
             <div class="flex flex-col flex-1 p-5">
               <div class="flex items-center justify-between mb-2">
                 <h3 class="text-lg font-bold text-secondary-900 dark:text-secondary-100 flex-1 pr-3">
-                  Corporate Events
+                  <E id="home.events.corporate.title" text="Corporate Events" />
                 </h3>
                 <span class={bookButtonClass}>
                   Book
                 </span>
               </div>
               <p class="text-sm md:text-base text-primary-700 dark:text-primary-300">
-                We offer creative, hands-on clay experiences designed to foster connection, reflection, and collaboration. Perfect for corporate retreats or staff appreciation gatherings. Contact us to discuss what might work for your group.
+                <E id="home.events.corporate.text" text="We offer creative, hands-on clay experiences designed to foster connection, reflection, and collaboration. Perfect for corporate retreats or staff appreciation gatherings. Contact us to discuss what might work for your group." />
               </p>
             </div>
           </a>
@@ -62,14 +63,14 @@ export default component$(() => {
             <div class="flex flex-col flex-1 p-5">
               <div class="flex items-center justify-between mb-2">
                 <h3 class="text-lg font-bold text-secondary-900 dark:text-secondary-100 flex-1 pr-3">
-                  Private Events
+                  <E id="home.events.private.title" text="Private Events" />
                 </h3>
                 <span class={bookButtonClass}>
                   Book
                 </span>
               </div>
               <p class="text-sm md:text-base text-primary-700 dark:text-primary-300">
-                Celebrate life's special moments. Gather around our large creative table to celebrate one another, play, and make something beautiful together. Think about hosting your next birthday, book club, family gathering or evening out with friends at earthen vessels. Contact us to discuss the opportunities!
+                <E id="home.events.private.text" text="Celebrate life's special moments. Gather around our large creative table to celebrate one another, play, and make something beautiful together. Think about hosting your next birthday, book club, family gathering or evening out with friends at earthen vessels. Contact us to discuss the opportunities!" />
               </p>
             </div>
           </a>

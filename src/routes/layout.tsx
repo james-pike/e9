@@ -5,6 +5,8 @@ import { inject } from "@vercel/analytics";
 
 import Footer from "~/components/widgets/Footer";
 import { tursoClient } from "~/lib/turso";
+// Saved in-place text edits, loaded for every page (see components/edit).
+export { useSiteText } from "~/components/edit/site-text-loader";
 //
 
 interface Banner {

@@ -46,3 +46,5 @@ lerna-debug.log*
 .jampack
 tmp
 .vercel
+# Local in-place-editing store (dev only)
+.data

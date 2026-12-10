@@ -1,4 +1,5 @@
 import { component$ } from "@builder.io/qwik";
+import { E } from "~/components/edit/E";
 
 export default component$(() => {
   const cards = [
@@ -6,7 +7,7 @@ export default component$(() => {
       title: "Everyone is Welcome at Earthen Vessels",
       text: (
         <>
-We acknowledge that earthen vessels is on the traditional unceded territory of the Algonquin people. We are grateful to gather on this land held by rivers, trees, & the clay beneath our feet.         </>
+<E id="home.welcome.land" text="We acknowledge that earthen vessels is on the traditional unceded territory of the Algonquin people. We are grateful to gather on this land held by rivers, trees, & the clay beneath our feet." />         </>
       ),
       image: "/images/land.jpeg",
     },
@@ -14,7 +15,7 @@ We acknowledge that earthen vessels is on the traditional unceded territory of t
       title: "Everyone is Welcome at Earthen Vessels",
       text: (
         <>
-          We pride ourselves on welcoming everyone into our studio, regardless of age, race, ethnicity, physical ability or attributes, religion, sexual orientation, gender identity or expression. All are welcome! 
+          <E id="home.welcome.everyone" text="We pride ourselves on welcoming everyone into our studio, regardless of age, race, ethnicity, physical ability or attributes, religion, sexual orientation, gender identity or expression. All are welcome!" /> 
           {/* <img src="/images/flag.webp" alt="Pride Flag" class="w-10 mt-4 mx-auto md:mx-0"/> */}
         </>
       ),
@@ -28,7 +29,7 @@ We acknowledge that earthen vessels is on the traditional unceded territory of t
       <div class="relative max-w-[120rem] mx-auto px-5 md:px-8 lg:px-16">
          <h1 class="!text-4xl md:!text-5xl text-center xdxd font-bold mb-10">
             <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-              All Are Welcome
+              <E id="home.welcome.title" text="All Are Welcome" />
             </span>
           </h1>
         
