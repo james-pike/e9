@@ -220,13 +220,13 @@ export default component$(() => {
                 height={80}
               />
               <div class="flex flex-col md:flex-row md:items-center md:gap-0">
-               <a href="mailto:james@webdev.ca?subject=web%20design%20services"><span class="block underline md:hidden mb-1">web design by James</span></a> 
+               <a href="mailto:james@webdev.ca?subject=web%20design%20services"><span class="block underline md:hidden mb-1">design by webdev.ca</span></a> 
                 <span class="block">© 2026 earthen vessels · All rights reserved.</span>
               </div>
             </div>
           </div>
           <span class="hidden underline md:block text-sm text-primary-700 dark:text-primary-300 order-1 md:order-2">
-          <a href="mailto:james@webdev.ca?subject=Web%20Design%20Services"> web design by James</a> 
+          <a href="mailto:james@webdev.ca?subject=Web%20Design%20Services"> design by webdev.ca</a> 
           </span>
         </div>
       </div>

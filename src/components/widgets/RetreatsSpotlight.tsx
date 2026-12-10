@@ -48,10 +48,7 @@ export default component$(() => {
     <div>
       {/* Header */}
       <div class="mt-0 mb-6">
-        <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-          Another way to browse · Spotlight
-        </p>
-        <h2 class="mt-1 font-bold !text-4xl md:!text-4.5xl">
+        <h2 class="font-bold !text-4xl md:!text-4.5xl">
           <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
             Upcoming Retreats
           </span>
