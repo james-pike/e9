@@ -142,40 +142,70 @@ export default component$(() => {
         <div class="absolute bottom-[6%] right-[12%] h-72 w-72 rounded-full bg-secondary-200/25 blur-3xl animate-float"></div>
       </div>
 
-      <main class="relative z-10 mx-auto max-w-8xl px-5 sm:px-6 lg:px-8">
-        {/* ─────────────────────────  HERO  ───────────────────────── */}
-        <section class="grid items-center gap-10 pt-6 pb-12 md:pt-10 md:pb-16 lg:grid-cols-[1.05fr_0.95fr]">
-          <div class="lg:pl-6">
+      {/* ─────────────────────────  HERO  ─────────────────────────
+          Desktop: in the spirit of the homepage hero — the studio circle
+          bleeds off the right edge and fades into the message. Phone/tablet
+          keep the single framed photo. The title is sized in cqw (percent of
+          the hero's width) so it stays on two lines at any desktop width. */}
+      <section class="relative z-10 overflow-hidden lg:mb-8 lg:h-[30rem]" style={{ containerType: "inline-size" }}>
+        {/* Desktop photo layer (decorative — the same photo is described below for small screens) */}
+        <div class="absolute inset-0 hidden lg:block" aria-hidden="true">
+          {/* Main photo: full-bleed on the right, faded left / top / bottom */}
+          <div
+            class="absolute inset-y-0 right-0 w-[60%]"
+            style={{
+              maskImage: "linear-gradient(to right, transparent 0%, black 22%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 22%)",
+            }}
+          >
+            <img
+              src="/images/space.webp"
+              alt=""
+              width="1024"
+              height="769"
+              class="absolute inset-0 h-full w-full object-cover object-center"
+              style={{
+                maskImage: "linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)",
+              }}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="relative mx-auto grid h-full max-w-8xl items-center gap-10 px-5 pt-6 pb-12 sm:px-6 md:pt-10 md:pb-16 lg:px-8 lg:py-0">
+          <div class="lg:w-[39%] lg:pl-2">
             <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300 md:text-xl">
               Retreats with earthen vessels, in the tradition of
             </p>
-            <h1 class="mt-2 text-4xl font-bold leading-[1.08] tracking-tight text-balance md:text-6xl">
+            <h1 class="mt-2 text-4xl font-bold leading-[1.08] tracking-tight text-balance md:text-6xl lg:text-[length:clamp(2.1rem,3.9cqw,3.6rem)]">
               <span class={headingGradient}>The Center for Courage&nbsp;&amp; Renewal</span>
             </h1>
-            <p class="mt-6 max-w-[38rem] text-lg leading-8 text-primary-800 dark:text-primary-200 md:text-xl">
+            <p class="mt-6 max-w-[38rem] text-lg leading-8 text-primary-800 dark:text-primary-200 md:text-xl lg:max-w-[min(38rem,35cqw)]">
               Quiet retreats for the inner life — space to slow down, listen to the
-              voice within, and remember what matters. Held at our studio, guided by a
-              facilitator prepared through the Center for Courage&nbsp;&amp; Renewal,
-              and grounded, as always, in the honest company of clay.
+              voice within, and remember what matters. Held at our studio and
+              grounded, as always, in the honest company of clay.
             </p>
           </div>
 
-          {/* Hero image */}
-          <div class="relative">
+          {/* Phone/tablet — single framed photo */}
+          <div class="relative lg:hidden">
             <div class="absolute -inset-3 -rotate-2 rounded-[2rem] bg-gradient-to-tr from-secondary-200/50 via-tertiary-200/40 to-primary-200/50 blur-md" aria-hidden="true"></div>
             <div class="relative overflow-hidden rounded-[1.75rem] border-2 border-white/70 shadow-xl">
-              <Image
-                src="/images/space.jpeg"
+              <img
+                src="/images/space.webp"
                 alt="The earthen vessels studio, set for a retreat"
-                layout="constrained"
-                width={640}
-                height={520}
-                class="h-full w-full object-cover"
+                width="1024"
+                height="769"
+                class="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
               />
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <main class="relative z-10 mx-auto max-w-8xl px-5 sm:px-6 lg:px-16">
         {/* ─────────────────  UPCOMING RETREATS  ───────────────── */}
         <section
           id="upcoming"
