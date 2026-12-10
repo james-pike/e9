@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, useVisibleTask$, $ } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { routeLoader$ } from "@builder.io/qwik-city";
@@ -234,14 +235,12 @@ export default component$(() => {
         <div class="relative max-w-6xl mx-auto px-5 sm:px-6">
           <div class="text-center mb-12">
             <h1 class="!text-5xl md:!text-5xl font-bold xdxd mb-6">
-              <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                Studio Gallery
+              <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="gallery-page.studio-gallery" text={"Studio Gallery"} />
               </span>
             </h1>
           </div>
           <div class="text-center">
-            <p class="text-xl text-primary-700 dark:text-primary-300">
-              Loading gallery images...
+            <p class="text-xl text-primary-700 dark:text-primary-300"><E id="gallery-page.loading-gallery-images" text={"Loading gallery images..."} />
             </p>
           
           </div>
@@ -258,8 +257,7 @@ export default component$(() => {
         {/* Section Header */}
         <div class="text-center mb-12">
           <h1 class="!text-5xl md:!text-5xl font-bold xdxd mb-6">
-            <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-              Studio Gallery
+            <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="gallery-page.studio-gallery-2" text={"Studio Gallery"} />
             </span>
           </h1>
           {/* <p class="text-sm text-primary-600 dark:text-primary-400">
@@ -392,8 +390,7 @@ export default component$(() => {
         {/* Come Join Us CTA */}
         <div class="text-center mt-12">
           <div class="bg-gradient-to-r max-w-xl mx-auto from-secondary-50/40 via-tertiary-50/40 to-primary-50/40 backdrop-blur-md rounded-3xl p-8 md:p-12 border-2 border-primary-200 dark:border-secondary-700 shadow-2xl">
-            <h3 class="!text-3xl md:!text-4xl xdxd font-bold text-secondary-900 dark:text-secondary-100 mb-4">
-              Come Join Us!
+            <h3 class="!text-3xl md:!text-4xl xdxd font-bold text-secondary-900 dark:text-secondary-100 mb-4"><E id="gallery-page.come-join-us" text={"Come Join Us!"} />
             </h3>
             <a
               ref={bookButtonRef}
@@ -403,7 +400,7 @@ export default component$(() => {
               onClick$={handleBookClick}
               class="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-semibold text-white bg-gradient-to-r from-secondary-800 via-tertiary-600 to-secondary-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
             >
-              <span class="relative z-10">Book a Class</span>
+              <span class="relative z-10"><E id="gallery-page.book-a-class" text={"Book a Class"} /></span>
               <div class="absolute inset-0 bg-gradient-to-r from-primary-600 via-primary-500 to-primary-500 group-hover:opacity-100 transition-opacity duration-300"></div>
             </a>
           </div>

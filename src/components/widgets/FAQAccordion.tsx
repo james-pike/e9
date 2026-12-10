@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, $ } from "@builder.io/qwik";
 import { routeLoader$ } from "@builder.io/qwik-city";
 import { tursoClient } from "../utils/turso";
@@ -68,12 +69,10 @@ export default component$(() => {
         {/* Section Header */}
         <div class="text-center mb-12">
           <h2 class="text-4xl md:text-5xl font-bold font-serif mb-6">
-            <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-              Frequently Asked Questions
+            <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="faqaccordion.frequently-asked-questions" text={"Frequently Asked Questions"} />
             </span>
           </h2>
-          <p class="text-xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto">
-            Find answers to common questions about our pottery, workshops, and services. 
+          <p class="text-xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto"><E id="faqaccordion.find-answers-to-common-questions" text={"Find answers to common questions about our pottery, workshops, and services."} /> 
           </p>
         </div>
 
@@ -81,7 +80,7 @@ export default component$(() => {
         {faqs.value.length === 0 ? (
           <div class="text-center py-12">
             <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-secondary-800"></div>
-            <p class="mt-4 text-primary-600">Loading FAQs...</p>
+            <p class="mt-4 text-primary-600"><E id="faqaccordion.loading-faqs" text={"Loading FAQs..."} /></p>
           </div>
         ) : (
           <>
@@ -121,12 +120,11 @@ export default component$(() => {
             {filteredFaqs.length === 0 ? (
               <div class="text-center py-12">
                 <div class="bg-white/80 rounded-2xl p-8 border-2 border-secondary-100">
-                  <p class="text-primary-600 text-lg">No questions found in this category.</p>
+                  <p class="text-primary-600 text-lg"><E id="faqaccordion.no-questions-found-in-this" text={"No questions found in this category."} /></p>
                   <button
                     onClick$={() => selectedCategory.value = 'All'}
                     class="mt-4 px-6 py-2 bg-gradient-to-r from-secondary-800 to-tertiary-600 text-white rounded-full hover:scale-105 transition-all duration-300"
-                  >
-                    View All Questions
+                  ><E id="faqaccordion.view-all-questions" text={"View All Questions"} />
                   </button>
                 </div>
               </div>
@@ -268,25 +266,23 @@ export default component$(() => {
         {/* Contact CTA */}
         <div class="text-center mt-12">
           <div class="bg-gradient-to-r from-secondary-50 via-tertiary-50 to-primary-50 rounded-3xl p-8 md:p-12 border-2 border-secondary-100 dark:border-secondary-700 shadow-xl">
-            <h3 class="text-2xl md:text-3xl font-bold text-secondary-900 dark:text-secondary-100 font-serif mb-4">
-              Still Have Questions?
+            <h3 class="text-2xl md:text-3xl font-bold text-secondary-900 dark:text-secondary-100 font-serif mb-4"><E id="faqaccordion.still-have-questions" text={"Still Have Questions?"} />
             </h3>
-            <p class="text-primary-700 dark:text-primary-300 mb-6 max-w-2xl mx-auto">
-              Our pottery experts are here to help! Reach out to us for personalized assistance with your pottery needs.
+            <p class="text-primary-700 dark:text-primary-300 mb-6 max-w-2xl mx-auto"><E id="faqaccordion.our-pottery-experts-are-here" text={"Our pottery experts are here to help! Reach out to us for personalized assistance with your pottery needs."} />
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="#contact"
                 class="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-semibold text-white bg-gradient-to-r from-secondary-800 via-tertiary-600 to-secondary-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden"
               >
-                <span class="relative z-10">Contact Us</span>
+                <span class="relative z-10"><E id="faqaccordion.contact-us" text={"Contact Us"} /></span>
                 <div class="absolute inset-0 bg-gradient-to-r from-secondary-700 via-tertiary-700 to-secondary-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </a>
               <a
                 href="mailto:hello@terrapottery.com"
                 class="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-semibold text-primary-700 bg-gradient-to-r from-white/80 via-primary-50/80 to-secondary-50/80 backdrop-blur-sm border-2 border-primary-200 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:bg-primary-50"
               >
-                <span class="relative z-10">Send Email</span>
+                <span class="relative z-10"><E id="faqaccordion.send-email" text={"Send Email"} /></span>
               </a>
             </div>
           </div>

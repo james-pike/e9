@@ -1,4 +1,5 @@
 // src/routes/newsletter/index.tsx
+import { E } from "~/components/edit/E";
 import { component$ } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { SITE } from "~/config.mjs";
@@ -10,8 +11,7 @@ export default component$(() => {
     <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-3xl md:max-w-4xl bg-white/20">
       <header>
         <h1 class="text-center xdxd !text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-10 md:mb-16 font-heading">
-           <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
-              Our Newsletter
+           <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent"><E id="newsletter-page.our-newsletter" text={"Our Newsletter"} />
             </span>
         </h1>
       </header>

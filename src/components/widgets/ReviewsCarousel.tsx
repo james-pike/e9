@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, $, useStyles$, useVisibleTask$ } from "@builder.io/qwik";
 import { useLocation } from "@builder.io/qwik-city";
 import { Carousel } from '@qwik-ui/headless';
@@ -221,16 +222,14 @@ export default component$(() => {
         <div class="relative max-w-7xl mx-auto px-1 sm:px-6">
           <div class="text-center mb-12">
             <h2 class="!text-5xl md:text-6xl px-4 font-bold mb-6">
-              <span class="bg-gradient-to-r xdxd from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                Participant Reviews
+              <span class="bg-gradient-to-r xdxd from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="reviewscarousel.participant-reviews" text={"Participant Reviews"} />
               </span>
             </h2>
           </div>
 
           <div class="relative max-w-6xl mx-auto">
             {reviews.value.length === 0 ? (
-              <div class="text-center py-12 text-primary-600 text-lg">
-                Loading reviews...
+              <div class="text-center py-12 text-primary-600 text-lg"><E id="reviewscarousel.loading-reviews" text={"Loading reviews..."} />
               </div>
             ) : isHomePage ? (
               <Carousel.Root
@@ -335,12 +334,10 @@ export default component$(() => {
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
           <div class="text-center mb-12">
             <h2 class="!text-5xl md:text-6xl font-bold mb-6">
-              <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                Featured in Media
+              <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="reviewscarousel.featured-in-media" text={"Featured in Media"} />
               </span>
             </h2>
-            <p class="text-lg text-secondary-600 dark:text-secondary-400 max-w-2xl mx-auto">
-              See what leading publications are saying about us
+            <p class="text-lg text-secondary-600 dark:text-secondary-400 max-w-2xl mx-auto"><E id="reviewscarousel.see-what-leading-publications-are" text={"See what leading publications are saying about us"} />
             </p>
           </div>
 
@@ -373,8 +370,7 @@ export default component$(() => {
                   <p class="text-secondary-600 dark:text-secondary-400 text-sm line-clamp-3">
                     {article.excerpt}
                   </p>
-                  <div class="mt-4 flex items-center text-primary-600 dark:text-primary-400 font-semibold text-sm">
-                    Read More
+                  <div class="mt-4 flex items-center text-primary-600 dark:text-primary-400 font-semibold text-sm"><E id="reviewscarousel.read-more" text={"Read More"} />
                     <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                     </svg>

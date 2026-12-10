@@ -1,4 +1,5 @@
 // src/components/widgets/Team.tsx
+import { E } from "~/components/edit/E";
 import { component$, useSignal } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { SITE } from "~/config.mjs";
@@ -73,12 +74,10 @@ export default component$(() => {
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
         <div class="text-center mb-12">
           <h1 class="!text-5xl md:text-6xl xdxd font-bold mb-6">
-            <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-              Hello! Kwey! Bonjour!
+            <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="team-page.hello-kwey-bonjour" text={"Hello! Kwey! Bonjour!"} />
             </span>
           </h1>
-          <p class="text-xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto">
-With skilled hands and creative  presence, our facilitators bring expertise and passion, and infuse meaning to every experience.           </p>
+          <p class="text-xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto"><E id="team-page.with-skilled-hands-and-creative" text={"With skilled hands and creative  presence, our facilitators bring expertise and passion, and infuse meaning to every experience."} />{" "}</p>
         </div>
 
         {(() => {
@@ -113,12 +112,12 @@ With skilled hands and creative  presence, our facilitators bring expertise and 
                   height={160}
                 />
                 <h3 class="text-xl sm:text-2xl font-semibold text-secondary-900 dark:text-secondary-100 mb-1">
-                  {member.name}
+                  <E scope="team" text={member.name} />
                 </h3>
                 <span
                   class={`px-3 py-1 rounded-full text-xs font-semibold border-2 ${getRoleColor(member.role)}`}
                 >
-                  {member.role}
+                  <E scope="team" text={member.role} />
                 </span>
                 <p
                   class={[
@@ -133,7 +132,7 @@ With skilled hands and creative  presence, our facilitators bring expertise and 
                     transitionProperty: "max-height",
                   }}
                 >
-                  {member.description}
+                  <E scope="team" text={member.description} />
                 </p>
                 <div class="flex justify-center mt-2">
                   <svg
@@ -194,11 +193,7 @@ With skilled hands and creative  presence, our facilitators bring expertise and 
   </div>
 
   {/* Right: Text (3/4 width on md+) */}
-  <div class="w-full md:w-3/4 text-primary-800 dark:text-primary-200 text-lg">
-    Our facilitators and friends gathered to share their creative vision for earthen vessels.  
-    Diane Black worked with these visions to create our rich logo.  
-    Together from our shared imaginations, Diane designed a pinch pot holding water to remind us  
-    of the life that flows through clay, hands, and community.
+  <div class="w-full md:w-3/4 text-primary-800 dark:text-primary-200 text-lg"><E id="team-page.our-facilitators-and-friends-gathered" text={"Our facilitators and friends gathered to share their creative vision for earthen vessels. Diane Black worked with these visions to create our rich logo. Together from our shared imaginations, Diane designed a pinch pot holding water to remind us of the life that flows through clay, hands, and community."} />
   </div>
 </div>
       </div>

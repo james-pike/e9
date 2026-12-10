@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, $, Signal, useVisibleTask$ } from "@builder.io/qwik";
 import { LuX, LuChevronDown, LuFacebook, LuInstagram } from "@qwikest/icons/lucide";
 import { cn } from "@qwik-ui/utils";
@@ -52,7 +53,7 @@ const CustomAccordion = component$(({ items, show }: { items: any[]; show: Signa
                   )}
                   onClick$={() => (openIndex.value = openIndex.value === index ? null : index)}
                 >
-                  <span>{item.title}</span>
+                  <span><E scope="nav" text={item.title} /></span>
                   <LuChevronDown
                     class={cn(
                       "h-6 w-6 text-gray-500 transition-transform duration-200",
@@ -87,7 +88,7 @@ const CustomAccordion = component$(({ items, show }: { items: any[]; show: Signa
                             )}
                             onClick$={closeModal}
                           >
-                            {subitem.title}
+                            <E scope="nav" text={subitem.title} />
                           </a>
                         </li>
                       );
@@ -107,7 +108,7 @@ const CustomAccordion = component$(({ items, show }: { items: any[]; show: Signa
                 )}
                 onClick$={closeModal}
               >
-                <span>{item.title}</span>
+                <span><E scope="nav" text={item.title} /></span>
                 {item.badge}
               </a>
             )}
@@ -244,8 +245,7 @@ export default component$(() => {
                   role="button"
                   aria-label="Book a workshop"
                 >
-                  <span class="relative z-10 flex items-center gap-2">
-                    Book A Class
+                  <span class="relative z-10 flex items-center gap-2"><E id="menumodal.book-a-class" text={"Book A Class"} />
                    
                   </span>
                   <div class="absolute inset-0 bg-gradient-to-r from-primary-300/40 via-primary-200/30 to-primary-300/40 group-hover:opacity-100 transition-opacity duration-300"></div>

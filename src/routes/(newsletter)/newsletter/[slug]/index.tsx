@@ -1,4 +1,5 @@
 // src/routes/newsletter/[slug]/index.tsx
+import { E } from "~/components/edit/E";
 import { component$ } from "@builder.io/qwik";
 import { routeLoader$ } from "@builder.io/qwik-city";
 import type { DocumentHead, StaticGenerateHandler } from "@builder.io/qwik-city";
@@ -21,7 +22,7 @@ export default component$(() => {
   const post = signal.value;
 
   if (!post) {
-    return <div>Newsletter not found</div>;
+    return <div><E id="newsletter-slug-page.newsletter-not-found" text={"Newsletter not found"} /></div>;
   }
 
   return (

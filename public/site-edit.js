@@ -10,8 +10,9 @@
   var API = "/api/edit/";
   var saved = {}; // id → wording currently saved on the server
   var dirty = {}; // id → wording typed but not yet saved
-  var editing = false;
-  var bar, status, saveButton, discardButton;
+  var editing = false; // outlines on, text can be typed into
+  var MODE = "ev-edit-mode"; // remembers the toggle: "off" = preview
+  var bar, status, saveButton, discardButton, toggle;
 
   function flagged() {
     try { return localStorage.getItem(FLAG) === "1"; } catch (e) { return false; }
@@ -49,6 +50,9 @@
         el.setAttribute("contenteditable", "plaintext-only");
         if (!el.isContentEditable) el.setAttribute("contenteditable", "true"); // older browsers
         el.setAttribute("spellcheck", "true");
+      } else if (!editing && el.hasAttribute("contenteditable")) {
+        el.removeAttribute("contenteditable");
+        el.removeAttribute("spellcheck");
       }
     });
   }
@@ -136,9 +140,24 @@
     return b;
   }
 
+  // The pencil button in the top-right margin (dark while editing is on): editing on (outlines, typing, the save
+  // bar) or off, to see the page exactly as visitors do. Unsaved typing is
+  // kept, and still shown, while previewing.
+  function setEditing(on) {
+    editing = on;
+    try { localStorage.setItem(MODE, on ? "on" : "off"); } catch (e) { /* ignore */ }
+    document.documentElement.classList.toggle("ev-editing", on);
+    if (!on && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    bar.style.display = on ? "" : "none";
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.title = on ? "Editing is on — click to preview the page" : "Previewing — click to edit text";
+    toggle.setAttribute("aria-label", toggle.title);
+    sync();
+    refreshBar();
+  }
+  var ICON_PENCIL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
   function startEditing() {
-    editing = true;
-    document.documentElement.classList.add("ev-editing");
 
     var style = document.createElement("style");
     style.textContent =
@@ -156,6 +175,12 @@
       ".ev-edit-btn:disabled{opacity:.4;cursor:default}" +
       ".ev-edit-btn--primary{background:#f5f5f4;color:#1c1917;border-color:#f5f5f4}" +
       ".ev-edit-btn--primary:hover:not(:disabled){background:#fff}" +
+      // Sits in the white page margin, top right.
+      ".ev-edit-toggle{position:fixed;z-index:99999;right:5px;top:14px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:7px;border:1px solid #a8a29e;background:#fff;color:#44403c;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}" +
+      ".ev-edit-toggle[aria-pressed=true]{background:#292524;border-color:#292524;color:#fafaf9}" +
+      ".ev-edit-toggle:hover{border-color:#b45309}" +
+      ".ev-edit-toggle:focus-visible{outline:2px solid #b45309;outline-offset:2px}" +
+      "@media (min-width:1536px){.ev-edit-toggle{right:10px}}" +
       "@media (max-width:560px){.ev-edit-bar{flex-wrap:wrap;justify-content:center;left:12px;right:12px;transform:none;bottom:12px}.ev-edit-bar__status{flex-basis:100%;text-align:center;margin:0 0 2px}}";
     document.head.appendChild(style);
 
@@ -174,6 +199,13 @@
     bar.appendChild(button("Sign out", false, signOut));
     document.body.appendChild(bar);
 
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "ev-edit-toggle";
+    toggle.innerHTML = ICON_PENCIL;
+    toggle.addEventListener("click", function () { setEditing(!editing); });
+    document.body.appendChild(toggle);
+
     document.addEventListener("input", onInput);
     // Enter finishes the edit rather than adding a line break.
     document.addEventListener("keydown", function (event) {
@@ -189,16 +221,19 @@
       event.preventDefault();
       document.execCommand("insertText", false, clean((event.clipboardData || window.clipboardData).getData("text")));
     });
-    // Editable text inside a link or button: clicking places the cursor
-    // instead of following the link.
+    // Editable text inside a link: clicking places the cursor instead of
+    // following the link. Buttons (menu openers) still work, so the items
+    // inside a dropdown can be reached and edited.
     document.addEventListener("click", function (event) {
-      if (event.target.closest && event.target.closest("[data-edit]")) { event.preventDefault(); event.stopPropagation(); }
+      var el = editing && event.target.closest && event.target.closest("[data-edit]");
+      if (el && el.closest("a[href]")) { event.preventDefault(); event.stopPropagation(); }
     }, true);
     window.addEventListener("beforeunload", function (event) {
       if (count()) { event.preventDefault(); event.returnValue = ""; }
     });
-    sync();
-    refreshBar();
+    var remembered = null;
+    try { remembered = localStorage.getItem(MODE); } catch (e) { /* ignore */ }
+    setEditing(remembered !== "off");
   }
 
   // ---- sign-in page (/edit) ----

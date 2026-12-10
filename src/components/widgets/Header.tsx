@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useStore, useVisibleTask$, useSignal } from "@builder.io/qwik";
 import { useLocation } from "@builder.io/qwik-city";
 import IconChevronDown from "../icons/IconChevronDown";
@@ -333,7 +334,7 @@ export default component$(() => {
                               // all other cases (including clicking "Our Offerings" when not on home) → normal navigation
                             }}
                           >
-                            {text}
+                            <E scope="nav" text={text} />
                             <IconChevronDown class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
                           </a>
                           <ul
@@ -401,7 +402,7 @@ export default component$(() => {
                                     }}
                                   >
                                     {ItemIcon && <ItemIcon class="w-4 h-4 flex-shrink-0" />}
-                                    {text2}
+                                    <E scope="nav" text={text2} />
                                   </a>
                                 </li>
                               );
@@ -433,7 +434,7 @@ export default component$(() => {
                           `}
                           href={href}
                         >
-                          {text}
+                          <E scope="nav" text={text} />
                         </a>
                       )}
                     </li>

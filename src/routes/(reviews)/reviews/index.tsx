@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, $, useStyles$, useVisibleTask$ } from "@builder.io/qwik";
 import { routeLoader$ } from "@builder.io/qwik-city";
 import { tursoClient } from "~/lib/turso";
@@ -214,16 +215,14 @@ export default component$(() => {
         <div class="relative max-w-7xl mx-auto px-5 sm:px-6">
           <div class="text-center mb-12">
             <h2 class="!text-5xl md:text-6xl px-4 font-bold mb-6">
-              <span class="bg-gradient-to-r xdxd from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                Participant Reviews
+              <span class="bg-gradient-to-r xdxd from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="reviews-page.participant-reviews" text={"Participant Reviews"} />
               </span>
             </h2>
           </div>
 
           <div class="relative max-w-6xl mx-auto">
             {reviews.value.length === 0 ? (
-              <div class="text-center py-12 text-primary-600 text-lg">
-                Loading reviews...
+              <div class="text-center py-12 text-primary-600 text-lg"><E id="reviews-page.loading-reviews" text={"Loading reviews..."} />
               </div>
             ) : (
               <Carousel.Root
@@ -300,8 +299,7 @@ export default component$(() => {
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
           <div class="text-center mb-12">
             <h2 class="!text-4xl md:text-4xl font-bold mb-6">
-              <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                In The News
+              <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="reviews-page.in-the-news" text={"In The News"} />
               </span>
             </h2>
           </div>

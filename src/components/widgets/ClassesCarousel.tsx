@@ -128,7 +128,7 @@ export default component$(() => {
         {/* Carousel */}
         {workshops.value.length === 0 ? (
           <div class="flex items-center justify-center min-h-[440px]">
-            <p class="text-primary-700 dark:text-primary-300 text-lg">Loading classes...</p>
+            <p class="text-primary-700 dark:text-primary-300 text-lg"><E id="classescarousel.loading-classes" text={"Loading classes..."} /></p>
           </div>
         ) : (
           <Carousel.Root
@@ -170,8 +170,7 @@ export default component$(() => {
                       </p>
                       {/* Footer: the booking action */}
                       <div class="mt-3.5 flex items-center justify-end">
-                        <span class="min-w-[90px] rounded-lg bg-gradient-to-r from-primary-500 to-primary-600 px-4 py-1.5 text-center text-sm font-medium text-white shadow-sm transition-all duration-200 group-hover:from-primary-700 group-hover:to-primary-800">
-                          Book
+                        <span class="min-w-[90px] rounded-lg bg-gradient-to-r from-primary-500 to-primary-600 px-4 py-1.5 text-center text-sm font-medium text-white shadow-sm transition-all duration-200 group-hover:from-primary-700 group-hover:to-primary-800"><E id="classescarousel.book" text={"Book"} />
                         </span>
                       </div>
                     </div>

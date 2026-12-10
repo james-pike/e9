@@ -35,8 +35,7 @@ export default component$(() => {
                 <h3 class="text-lg font-bold text-secondary-900 dark:text-secondary-100 flex-1 pr-3">
                   <E id="home.events.corporate.title" text="Corporate Events" />
                 </h3>
-                <span class={bookButtonClass}>
-                  Book
+                <span class={bookButtonClass}><E id="eventssection.book" text={"Book"} />
                 </span>
               </div>
               <p class="text-sm md:text-base text-primary-700 dark:text-primary-300">
@@ -65,8 +64,7 @@ export default component$(() => {
                 <h3 class="text-lg font-bold text-secondary-900 dark:text-secondary-100 flex-1 pr-3">
                   <E id="home.events.private.title" text="Private Events" />
                 </h3>
-                <span class={bookButtonClass}>
-                  Book
+                <span class={bookButtonClass}><E id="eventssection.book-2" text={"Book"} />
                 </span>
               </div>
               <p class="text-sm md:text-base text-primary-700 dark:text-primary-300">

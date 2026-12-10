@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, useVisibleTask$, $ } from "@builder.io/qwik";
 import { LuArrowRight, LuCalendarDays, LuMapPin, LuChevronLeft, LuChevronRight } from "@qwikest/icons/lucide";
 
@@ -63,34 +64,27 @@ export default component$(() => {
     <div class="px-1">
       {/* Header */}
       <div class="mt-0 mb-6">
-        <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-          Another way to browse · Showcase
+        <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="retreatsshowcase.another-way-to-browse-showcase" text={"Another way to browse · Showcase"} />
         </p>
         <h2 class="mt-1 font-bold !text-4xl md:!text-4.5xl">
-          <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
-            Upcoming Retreats
+          <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent"><E id="retreatsshowcase.upcoming-retreats" text={"Upcoming Retreats"} />
           </span>
         </h2>
-        <p class="mt-3 text-primary-700 dark:text-primary-300 max-w-3xl text-xl md:text-2xl">
-          One retreat at a time, fading gently from one to the next
+        <p class="mt-3 text-primary-700 dark:text-primary-300 max-w-3xl text-xl md:text-2xl"><E id="retreatsshowcase.one-retreat-at-a-time" text={"One retreat at a time, fading gently from one to the next"} />
         </p>
       </div>
 
       {!loaded.value ? (
         <div class="flex items-center justify-center min-h-[300px]">
-          <p class="text-primary-700 dark:text-primary-300 text-lg">Loading retreats...</p>
+          <p class="text-primary-700 dark:text-primary-300 text-lg"><E id="retreatsshowcase.loading-retreats" text={"Loading retreats..."} /></p>
         </div>
       ) : retreats.value.length === 0 ? (
         <div class="mx-auto max-w-2xl rounded-2xl border border-dashed border-primary-300 dark:border-primary-700 bg-white/60 dark:bg-gray-800/40 px-7 py-12 text-center">
-          <p class="font-serif text-2xl text-primary-800 dark:text-primary-100">
-            No retreats are on the calendar just yet
+          <p class="font-serif text-2xl text-primary-800 dark:text-primary-100"><E id="retreatsshowcase.no-retreats-are-on-the" text={"No retreats are on the calendar just yet"} />
           </p>
-          <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300">
-            New dates are added through the seasons. Ask to be told when the next
-            one opens, and we will be in touch.
+          <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300"><E id="retreatsshowcase.new-dates-are-added-through" text={"New dates are added through the seasons. Ask to be told when the next one opens, and we will be in touch."} />
           </p>
-          <a href="/retreats/register" class={`mt-6 ${bookButtonClass}`}>
-            Ask to be notified
+          <a href="/retreats/register" class={`mt-6 ${bookButtonClass}`}><E id="retreatsshowcase.ask-to-be-notified" text={"Ask to be notified"} />
             <LuArrowRight class="h-4 w-4" />
           </a>
         </div>
@@ -153,8 +147,7 @@ export default component$(() => {
                         target={retreat.url?.startsWith("http") ? "_blank" : undefined}
                         rel={retreat.url?.startsWith("http") ? "noopener noreferrer" : undefined}
                         class={bookButtonClass}
-                      >
-                        Reserve a place
+                      ><E id="retreatsshowcase.reserve-a-place" text={"Reserve a place"} />
                         <LuArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </a>
                     </div>

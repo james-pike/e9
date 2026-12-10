@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, useVisibleTask$, useTask$, $ } from '@builder.io/qwik';
 import { Carousel } from '@qwik-ui/headless';
 import { useLocation } from "@builder.io/qwik-city";
@@ -91,38 +92,31 @@ export default component$((props: { compact?: boolean }) => {
     <div class="px-1">
       {/* Header */}
       <div class="mt-0 mb-6">
-        <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-          Held at our studio
+        <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="retreatscarousel.held-at-our-studio" text={"Held at our studio"} />
         </p>
         <h2 class={`mt-1 font-bold ${compact ? "!text-3xl md:!text-4xl" : "!text-4xl md:!text-4.5xl"}`}>
-          <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent">
-            Upcoming Retreats
+          <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-700 bg-clip-text text-transparent"><E id="retreatscarousel.upcoming-retreats" text={"Upcoming Retreats"} />
           </span>
         </h2>
-        <p class={`mt-3 text-primary-700 dark:text-primary-300 max-w-3xl ${compact ? "text-lg" : "text-xl md:text-2xl"}`}>
-          Small circles of trust, gathered around the clay
+        <p class={`mt-3 text-primary-700 dark:text-primary-300 max-w-3xl ${compact ? "text-lg" : "text-xl md:text-2xl"}`}><E id="retreatscarousel.small-circles-of-trust-gathered" text={"Small circles of trust, gathered around the clay"} />
         </p>
       </div>
 
       {/* Carousel / states */}
       {!loaded.value ? (
         <div class="flex items-center justify-center min-h-[300px]">
-          <p class="text-primary-700 dark:text-primary-300 text-lg">Loading retreats...</p>
+          <p class="text-primary-700 dark:text-primary-300 text-lg"><E id="retreatscarousel.loading-retreats" text={"Loading retreats..."} /></p>
         </div>
       ) : retreats.value.length === 0 ? (
         <div class="mx-auto max-w-2xl rounded-2xl border border-dashed border-primary-300 dark:border-primary-700 bg-white/60 dark:bg-gray-800/40 px-7 py-12 text-center">
-          <p class="font-serif text-2xl text-primary-800 dark:text-primary-100">
-            No retreats are on the calendar just yet
+          <p class="font-serif text-2xl text-primary-800 dark:text-primary-100"><E id="retreatscarousel.no-retreats-are-on-the" text={"No retreats are on the calendar just yet"} />
           </p>
-          <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300">
-            New dates are added through the seasons. Ask to be told when the next
-            one opens, and we will be in touch.
+          <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300"><E id="retreatscarousel.new-dates-are-added-through" text={"New dates are added through the seasons. Ask to be told when the next one opens, and we will be in touch."} />
           </p>
           <a
             href="/retreats/register"
             class={`mt-6 inline-block ${bookButtonClass}`}
-          >
-            Ask to be notified
+          ><E id="retreatscarousel.ask-to-be-notified" text={"Ask to be notified"} />
           </a>
         </div>
       ) : (
@@ -175,8 +169,7 @@ export default component$((props: { compact?: boolean }) => {
                       <h3 class="text-lg font-bold text-secondary-900 dark:text-secondary-100 line-clamp-2 flex-1">
                         {retreat.title}
                       </h3>
-                      <span class={bookButtonClass}>
-                        Reserve
+                      <span class={bookButtonClass}><E id="retreatscarousel.reserve" text={"Reserve"} />
                       </span>
                     </div>
                     {retreat.subtitle && (
@@ -217,8 +210,7 @@ export default component$((props: { compact?: boolean }) => {
         <a
           href="/retreats/retreats"
           class="inline-flex items-center gap-1.5 font-medium text-primary-700 dark:text-primary-200 underline-offset-4 hover:underline"
-        >
-          See all upcoming retreats
+        ><E id="retreatscarousel.see-all-upcoming-retreats" text={"See all upcoming retreats"} />
           <LuChevronRight class="h-4 w-4" />
         </a>
       </div>

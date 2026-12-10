@@ -177,8 +177,7 @@ export default component$(() => {
 
         <div class="relative mx-auto grid h-full max-w-8xl items-center gap-10 px-5 pt-6 pb-12 sm:px-6 md:pt-10 md:pb-16 lg:px-8 lg:py-0">
           <div class="lg:w-[39%] lg:pl-2">
-            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300 md:text-xl">
-              Retreats with earthen vessels, in the tradition of
+            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300 md:text-xl"><E id="couragerenewal.retreats-with-earthen-vessels-in" text={"Retreats with earthen vessels, in the tradition of"} />
             </p>
             <h1 class="mt-2 text-4xl font-bold leading-[1.08] tracking-tight text-balance md:text-6xl lg:text-[length:clamp(2.1rem,3.9cqw,3.6rem)]">
               <span class={headingGradient}><E id="retreats.hero.title" text={"The Center for Courage\u00a0& Renewal"} /></span>
@@ -223,12 +222,9 @@ export default component$(() => {
         <section class="relative my-4 overflow-hidden rounded-3xl bg-gradient-to-br from-primary-700 to-primary-900 px-7 py-14 text-center md:px-16 md:py-16">
           <LuQuote class="mx-auto h-10 w-10 text-tertiary-300/80" />
           <figure class="mx-auto mt-4 max-w-3xl">
-            <blockquote class="font-serif text-2xl leading-relaxed text-white text-balance md:text-3xl">
-              “Before you tell your life what you intend to do with it, listen for
-              what it intends to do with you.”
+            <blockquote class="font-serif text-2xl leading-relaxed text-white text-balance md:text-3xl"><E id="couragerenewal.before-you-tell-your-life" text={"“Before you tell your life what you intend to do with it, listen for what it intends to do with you.”"} />
             </blockquote>
-            <figcaption class="mt-6 text-primary-200">
-              Parker J. Palmer, founder of the Center for Courage &amp; Renewal
+            <figcaption class="mt-6 text-primary-200"><E id="couragerenewal.parker-j-palmer-founder-of" text={"Parker J. Palmer, founder of the Center for Courage & Renewal"} />
             </figcaption>
           </figure>
         </section>
@@ -236,15 +232,12 @@ export default component$(() => {
         {/* ─────────────────  WAYS TO GATHER  ───────────────── */}
         <section id="ways-to-gather" class="scroll-mt-24 py-14 md:py-20">
           <div class="mx-auto max-w-2xl text-center">
-            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-              Ways to gather
+            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="couragerenewal.ways-to-gather" text={"Ways to gather"} />
             </p>
             <h2 class="mt-1 text-3xl font-bold tracking-tight md:text-4.5xl">
-              <span class={headingGradient}>Find the retreat that calls to you</span>
+              <span class={headingGradient}><E id="couragerenewal.find-the-retreat-that-calls" text={"Find the retreat that calls to you"} /></span>
             </h2>
-            <p class="mt-4 text-lg leading-8 text-primary-700 dark:text-primary-200">
-              However much time you have, and whoever you are bringing with you, there
-              is a shape of retreat to meet you where you are.
+            <p class="mt-4 text-lg leading-8 text-primary-700 dark:text-primary-200"><E id="couragerenewal.however-much-time-you-have" text={"However much time you have, and whoever you are bringing with you, there is a shape of retreat to meet you where you are."} />
             </p>
           </div>
 
@@ -255,9 +248,9 @@ export default component$(() => {
                   <w.icon class="h-6 w-6" />
                 </div>
                 <h3 class="mt-5 font-serif text-xl text-primary-800 dark:text-primary-100">
-                  {w.title}
+                  <E scope="retreats" text={w.title} />
                 </h3>
-                <p class="mt-2 leading-7 text-primary-600 dark:text-primary-300">{w.text}</p>
+                <p class="mt-2 leading-7 text-primary-600 dark:text-primary-300"><E scope="retreats" text={w.text} /></p>
               </li>
             ))}
           </ul>
@@ -266,16 +259,12 @@ export default component$(() => {
         {/* ─────────────────  THE APPROACH (TOUCHSTONES)  ───────────────── */}
         <section id="approach" class="scroll-mt-24 border-t border-primary-200/70 py-14 dark:border-primary-800/60 md:py-20">
           <div class="max-w-2xl">
-            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-              The approach
+            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="couragerenewal.the-approach" text={"The approach"} />
             </p>
             <h2 class="mt-1 text-3xl font-bold tracking-tight md:text-4.5xl">
-              <span class={headingGradient}>A circle of trust, held with care</span>
+              <span class={headingGradient}><E id="couragerenewal.a-circle-of-trust-held" text={"A circle of trust, held with care"} /></span>
             </h2>
-            <p class="mt-5 text-lg leading-8 text-primary-700 dark:text-primary-200">
-              A retreat is not a workshop with a lesson to learn. It is a circle of
-              trust, held by a few simple touchstones that make it safe to show up
-              honestly and leave a little more whole. These are ours.
+            <p class="mt-5 text-lg leading-8 text-primary-700 dark:text-primary-200"><E id="couragerenewal.a-retreat-is-not-a" text={"A retreat is not a workshop with a lesson to learn. It is a circle of trust, held by a few simple touchstones that make it safe to show up honestly and leave a little more whole. These are ours."} />
             </p>
           </div>
 
@@ -286,9 +275,9 @@ export default component$(() => {
                   <t.icon class="h-6 w-6" />
                 </div>
                 <h3 class="mt-5 font-serif text-xl text-primary-800 dark:text-primary-100">
-                  {t.title}
+                  <E scope="retreats" text={t.title} />
                 </h3>
-                <p class="mt-2 leading-7 text-primary-600 dark:text-primary-300">{t.text}</p>
+                <p class="mt-2 leading-7 text-primary-600 dark:text-primary-300"><E scope="retreats" text={t.text} /></p>
               </li>
             ))}
           </ul>
@@ -297,22 +286,14 @@ export default component$(() => {
         {/* ─────────────────  WHY CLAY  ───────────────── */}
         <section id="the-clay" class="scroll-mt-24 grid items-center gap-10 border-t border-primary-200/70 py-14 dark:border-primary-800/60 md:py-20 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-              Why clay
+            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="couragerenewal.why-clay" text={"Why clay"} />
             </p>
             <h2 class="mt-1 text-3xl font-bold tracking-tight md:text-4.5xl">
-              <span class={headingGradient}>A third thing to think alongside</span>
+              <span class={headingGradient}><E id="couragerenewal.a-third-thing-to-think" text={"A third thing to think alongside"} /></span>
             </h2>
-            <p class="mt-5 text-lg leading-8 text-primary-700 dark:text-primary-200">
-              In the Courage &amp; Renewal tradition, a poem or a story is often used
-              as a “third thing” — something to gather around so the conversation
-              never bears down too directly on any one person. Here, that third thing
-              is the clay.
+            <p class="mt-5 text-lg leading-8 text-primary-700 dark:text-primary-200"><E id="couragerenewal.in-the-courage-renewal-tradition" text={"In the Courage & Renewal tradition, a poem or a story is often used as a “third thing” — something to gather around so the conversation never bears down too directly on any one person. Here, that third thing is the clay."} />
             </p>
-            <p class="mt-4 text-lg leading-8 text-primary-700 dark:text-primary-200">
-              Hands busy at the wheel or the table, the mind loosens. Truths that
-              resist being spoken find their way out sideways, in good time. You need
-              no skill for this — only willingness to begin.
+            <p class="mt-4 text-lg leading-8 text-primary-700 dark:text-primary-200"><E id="couragerenewal.hands-busy-at-the-wheel" text={"Hands busy at the wheel or the table, the mind loosens. Truths that resist being spoken find their way out sideways, in good time. You need no skill for this — only willingness to begin."} />
             </p>
           </div>
           <div class="relative">
@@ -333,15 +314,12 @@ export default component$(() => {
         {/* ─────────────────  WHO IT'S FOR  ───────────────── */}
         <section id="who-its-for" class="scroll-mt-24 border-t border-primary-200/70 py-14 dark:border-primary-800/60 md:py-20">
           <div class="mx-auto max-w-2xl text-center">
-            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-              Who it's for
+            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="couragerenewal.who-it-s-for" text={"Who it's for"} />
             </p>
             <h2 class="mt-1 text-3xl font-bold tracking-tight md:text-4.5xl">
-              <span class={headingGradient}>You do not have to arrive with a reason</span>
+              <span class={headingGradient}><E id="couragerenewal.you-do-not-have-to" text={"You do not have to arrive with a reason"} /></span>
             </h2>
-            <p class="mt-4 text-lg leading-8 text-primary-700 dark:text-primary-200">
-              People come to these circles from all directions. You are welcome here
-              whether you know exactly why you've come, or not at all.
+            <p class="mt-4 text-lg leading-8 text-primary-700 dark:text-primary-200"><E id="couragerenewal.people-come-to-these-circles" text={"People come to these circles from all directions. You are welcome here whether you know exactly why you've come, or not at all."} />
             </p>
           </div>
 
@@ -351,8 +329,8 @@ export default component$(() => {
                 <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary-100 to-secondary-100 text-primary-600 dark:from-primary-900/40 dark:to-secondary-900/40">
                   <w.icon class="h-7 w-7" />
                 </div>
-                <h3 class="mt-4 font-serif text-lg text-primary-800 dark:text-primary-100">{w.title}</h3>
-                <p class="mt-1.5 text-sm leading-6 text-primary-600 dark:text-primary-300">{w.text}</p>
+                <h3 class="mt-4 font-serif text-lg text-primary-800 dark:text-primary-100"><E scope="retreats" text={w.title} /></h3>
+                <p class="mt-1.5 text-sm leading-6 text-primary-600 dark:text-primary-300"><E scope="retreats" text={w.text} /></p>
               </li>
             ))}
           </ul>
@@ -361,11 +339,10 @@ export default component$(() => {
         {/* ─────────────────  FAQ  ───────────────── */}
         <section id="faq" class="scroll-mt-24 border-t border-primary-200/70 py-14 dark:border-primary-800/60 md:py-20">
           <div class="max-w-2xl">
-            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-              Questions
+            <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="couragerenewal.questions" text={"Questions"} />
             </p>
             <h2 class="mt-1 text-3xl font-bold tracking-tight md:text-4.5xl">
-              <span class={headingGradient}>Before you come</span>
+              <span class={headingGradient}><E id="couragerenewal.before-you-come" text={"Before you come"} /></span>
             </h2>
           </div>
 
@@ -373,10 +350,10 @@ export default component$(() => {
             {retreatFaqs.map((f) => (
               <details key={f.q} class={`${card} group p-0`}>
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 font-serif text-lg text-primary-800 dark:text-primary-100">
-                  {f.q}
+                  <E scope="retreats" text={f.q} />
                   <LuArrowRight class="h-5 w-5 flex-shrink-0 text-secondary-500 transition-transform duration-300 group-open:rotate-90" />
                 </summary>
-                <p class="px-6 pb-6 leading-7 text-primary-600 dark:text-primary-300">{f.a}</p>
+                <p class="px-6 pb-6 leading-7 text-primary-600 dark:text-primary-300"><E scope="retreats" text={f.a} /></p>
               </details>
             ))}
           </div>
@@ -387,26 +364,21 @@ export default component$(() => {
           <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-700 via-primary-800 to-primary-900 px-7 py-14 text-center md:px-16 md:py-16">
             <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-tertiary-400/15 blur-2xl" aria-hidden="true"></div>
             <div class="pointer-events-none absolute -bottom-12 -left-8 h-56 w-56 rounded-full bg-secondary-400/15 blur-2xl" aria-hidden="true"></div>
-            <h2 class="relative font-serif text-3xl text-white text-balance md:text-4xl">
-              A retreat begins with a single quiet step
+            <h2 class="relative font-serif text-3xl text-white text-balance md:text-4xl"><E id="couragerenewal.a-retreat-begins-with-a" text={"A retreat begins with a single quiet step"} />
             </h2>
-            <p class="relative mx-auto mt-4 max-w-xl text-lg leading-8 text-primary-100">
-              See what is coming up, or reach out to ask whether a retreat might be
-              right for you or your group.
+            <p class="relative mx-auto mt-4 max-w-xl text-lg leading-8 text-primary-100"><E id="couragerenewal.see-what-is-coming-up" text={"See what is coming up, or reach out to ask whether a retreat might be right for you or your group."} />
             </p>
             <div class="relative mt-8 flex flex-wrap justify-center gap-4">
               <a
                 href="/retreats/retreats"
                 class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-lg font-medium text-primary-800 shadow-md transition-all duration-300 hover:bg-primary-50 hover:shadow-lg"
-              >
-                Upcoming retreats
+              ><E id="couragerenewal.upcoming-retreats" text={"Upcoming retreats"} />
                 <LuCalendarDays class="h-5 w-5" />
               </a>
               <a
                 href="/retreats/register"
                 class="inline-flex items-center gap-2 rounded-xl border border-white/50 px-6 py-3 text-lg font-medium text-white transition-all duration-300 hover:bg-white/10"
-              >
-                Ask a question
+              ><E id="couragerenewal.ask-a-question" text={"Ask a question"} />
                 <LuMail class="h-5 w-5" />
               </a>
             </div>

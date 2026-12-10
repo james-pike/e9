@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, type JSXOutput, type JSXNode } from "@builder.io/qwik";
 import { Link } from "@builder.io/qwik-city";
 import {
@@ -64,9 +65,9 @@ export default component$(() => {
         {
           title: (
             <span class="block leading-tight">
-              <span class="block">36 Rosemount Ave</span>
-              <span class="block">Ottawa, ON</span>
-              <span class="block">K1Y 1P4</span>
+              <span class="block"><E id="footer.36-rosemount-ave" text={"36 Rosemount Ave"} /></span>
+              <span class="block"><E id="footer.ottawa-on" text={"Ottawa, ON"} /></span>
+              <span class="block"><E id="footer.k1y-1p4" text={"K1Y 1P4"} /></span>
             </span>
           ),
           href: "https://www.google.com/maps/search/?api=1&query=36+Rosemount+Ave,+K1Y+1P4,+Ottawa,+ON",
@@ -104,19 +105,16 @@ export default component$(() => {
           <div class="col-span-12 lg:col-span-5 md:pr-8">
             <div class="mb-4 mt-2 md:mt-0">
               <Link class="inline-block xdxd font-bold !text-3xl" href={"/"}>
-                <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                  earthen vessels
+                <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="footer.earthen-vessels" text={"earthen vessels"} />
                 </span>
               </Link>
             </div>
-            <div class="text-sm text-primary-700 dark:text-primary-300 leading-relaxed">
-              earthen vessels offers a welcoming space where mindfulness and creativity come together. The process invites us to slow down, listen inwardly and discover new ways to express ourselves.
+            <div class="text-sm text-primary-700 dark:text-primary-300 leading-relaxed"><E id="footer.earthen-vessels-offers-a-welcoming" text={"earthen vessels offers a welcoming space where mindfulness and creativity come together. The process invites us to slow down, listen inwardly and discover new ways to express ourselves."} />
             </div>
             {/* Newsletter Signup */}
             <div class="mt-6">
               <div class="text-sm font-semibold mb-3 ml-1">
-                <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent flex items-center gap-2">
-                  Join Our Newsletter
+                <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent flex items-center gap-2"><E id="footer.join-our-newsletter" text={"Join Our Newsletter"} />
                 </span>
               </div>
               <div id="mc_embed_shell">
@@ -182,7 +180,7 @@ export default component$(() => {
             >
               <div class="text-sm font-semibold mb-4 mt-2">
                 <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-                  {title}
+                  <E scope="footer" text={title} />
                 </span>
               </div>
               {Array.isArray(items) && items.length > 0 && (
@@ -197,10 +195,10 @@ export default component$(() => {
                           target={href.startsWith("http") || href.startsWith("mailto") ? "_blank" : undefined}
                           rel={href.startsWith("http") || href.startsWith("mailto") ? "noopener noreferrer" : undefined}
                         >
-                          {title}
+                          {typeof title === "string" ? <E scope="footer" text={title} /> : title}
                         </Link>
                       ) : (
-                        <span class="text-primary-700 dark:text-primary-300">{title}</span>
+                        <span class="text-primary-700 dark:text-primary-300">{typeof title === "string" ? <E scope="footer" text={title} /> : title}</span>
                       )}
                     </li>
                   ))}
@@ -220,13 +218,13 @@ export default component$(() => {
                 height={80}
               />
               <div class="flex flex-col md:flex-row md:items-center md:gap-0">
-               <a href="mailto:james@webdev.ca?subject=web%20design%20services"><span class="block underline md:hidden mb-1">design by webdev.ca</span></a> 
-                <span class="block">© 2026 earthen vessels · All rights reserved.</span>
+               <a href="mailto:james@webdev.ca?subject=web%20design%20services"><span class="block underline md:hidden mb-1"><E id="footer.design-by-webdev-ca" text={"design by webdev.ca"} /></span></a> 
+                <span class="block"><E id="footer.2026-earthen-vessels-all-rights" text={"© 2026 earthen vessels · All rights reserved."} /></span>
               </div>
             </div>
           </div>
           <span class="hidden underline md:block text-sm text-primary-700 dark:text-primary-300 order-1 md:order-2">
-          <a href="mailto:james@webdev.ca?subject=Web%20Design%20Services"> design by webdev.ca</a> 
+          <a href="mailto:james@webdev.ca?subject=Web%20Design%20Services"><E id="footer.design-by-webdev-ca-2" text={"design by webdev.ca"} /></a> 
           </span>
         </div>
       </div>

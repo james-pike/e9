@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$ } from "@builder.io/qwik";
 import { Image } from "@unpic/qwik";
 
@@ -41,8 +42,7 @@ export default component$(() => {
       <div class="relative max-w-6xl mx-auto px-5 sm:px-6">
         <div class="text-center mb-12">
           <h2 class="!text-5xl md:!text-5xl xdxd font-bold mb-6">
-            <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-              Get in Touch
+            <span class="bg-gradient-to-r from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="contact2.get-in-touch" text={"Get in Touch"} />
             </span>
           </h2>
         </div>
@@ -78,10 +78,10 @@ export default component$(() => {
                     {info.icon}
                   </div>
                   <h3 class="text-md font-semibold text-secondary-900 dark:text-secondary-100">
-                    {info.title}
+                    <E scope="contact" text={info.title} />
                   </h3>
                 </div>
-                <p class="text-sm text-primary-700 dark:text-primary-300">{info.details}</p>
+                <p class="text-sm text-primary-700 dark:text-primary-300"><E scope="contact" text={info.details} /></p>
               </a>
             ))}
           </div>

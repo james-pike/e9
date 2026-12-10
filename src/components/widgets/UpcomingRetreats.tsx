@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, useVisibleTask$ } from "@builder.io/qwik";
 import { Image } from "@unpic/qwik";
 import {
@@ -40,34 +41,25 @@ export default component$(() => {
     <div class="bg-gradient-to-b from-primary-50/60 via-white to-primary-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950">
       <main class="mx-auto max-w-8xl px-5 sm:px-6 lg:px-8 py-10 md:py-16">
         <header class="max-w-2xl">
-          <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300">
-            Courage &amp; Renewal
+          <p class="font-serif italic text-lg text-tertiary-600 dark:text-tertiary-300"><E id="upcomingretreats.courage-renewal" text={"Courage & Renewal"} />
           </p>
-          <h1 class="mt-2 font-serif text-4xl md:text-5xl text-primary-800 dark:text-primary-100 tracking-tight text-balance">
-            Upcoming retreats
+          <h1 class="mt-2 font-serif text-4xl md:text-5xl text-primary-800 dark:text-primary-100 tracking-tight text-balance"><E id="upcomingretreats.upcoming-retreats" text={"Upcoming retreats"} />
           </h1>
-          <p class="mt-5 text-lg leading-8 text-primary-700 dark:text-primary-200">
-            Each retreat is held in a small circle at our studio. When you find one
-            that calls to you, follow through to reserve your place — or reach out
-            first if you have a question.
+          <p class="mt-5 text-lg leading-8 text-primary-700 dark:text-primary-200"><E id="upcomingretreats.each-retreat-is-held-in" text={"Each retreat is held in a small circle at our studio. When you find one that calls to you, follow through to reserve your place — or reach out first if you have a question."} />
           </p>
         </header>
 
         {/* Empty state — an invitation, not a dead end */}
         {loaded.value && retreats.value.length === 0 && (
           <div class="mt-12 rounded-2xl border border-dashed border-primary-300 dark:border-primary-700 bg-white/60 dark:bg-gray-800/40 px-7 py-12 text-center">
-            <p class="font-serif text-2xl text-primary-800 dark:text-primary-100">
-              No retreats are on the calendar just yet
+            <p class="font-serif text-2xl text-primary-800 dark:text-primary-100"><E id="upcomingretreats.no-retreats-are-on-the" text={"No retreats are on the calendar just yet"} />
             </p>
-            <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300">
-              New dates are added through the seasons. Ask to be told when the next
-              one opens, and we will be in touch.
+            <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300"><E id="upcomingretreats.new-dates-are-added-through" text={"New dates are added through the seasons. Ask to be told when the next one opens, and we will be in touch."} />
             </p>
             <a
               href="/retreats/register"
               class="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary-600 px-6 py-3 font-medium text-white shadow-md transition-all duration-300 hover:bg-primary-700"
-            >
-              Ask to be notified
+            ><E id="upcomingretreats.ask-to-be-notified" text={"Ask to be notified"} />
               <LuArrowRight class="h-4 w-4" />
             </a>
           </div>
@@ -126,8 +118,7 @@ export default component$(() => {
                     target={retreat.url?.startsWith("http") ? "_blank" : undefined}
                     rel={retreat.url?.startsWith("http") ? "noopener noreferrer" : undefined}
                     class="inline-flex items-center gap-2 rounded-xl bg-secondary-500 px-5 py-2.5 font-medium text-white shadow-sm transition-all duration-300 hover:bg-secondary-600 hover:shadow-md"
-                  >
-                    Reserve a place
+                  ><E id="upcomingretreats.reserve-a-place" text={"Reserve a place"} />
                     <LuArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </a>
                 </div>

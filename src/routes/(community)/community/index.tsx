@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal } from "@builder.io/qwik";
 import type { DocumentHead } from "@builder.io/qwik-city";
 import { SITE } from "~/config.mjs";
@@ -99,16 +100,10 @@ export default component$(() => {
         {/* Header */}
         <div class="text-center mb-12">
           <h1 class="!text-5xl md:!text-5xl font-bold mb-6">
-            <span class="bg-gradient-to-r xdxd from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent">
-              Community Connections
+            <span class="bg-gradient-to-r xdxd from-secondary-800 via-tertiary-600 to-primary-600 bg-clip-text text-transparent"><E id="community-page.community-connections" text={"Community Connections"} />
             </span>
           </h1>
-          <p class="text-xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto">
-            We collaborate with a diverse network of community groups to bring
-            creativity, wellness, and connection to one another. Our workshops
-            create a space for reflection, creativity, and team-building,
-            welcoming groups who are committed to making a positive impact in
-            their communities.
+          <p class="text-xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto"><E id="community-page.we-collaborate-with-a-diverse" text={"We collaborate with a diverse network of community groups to bring creativity, wellness, and connection to one another. Our workshops create a space for reflection, creativity, and team-building, welcoming groups who are committed to making a positive impact in their communities."} />
           </p>
         </div>
 
@@ -153,7 +148,7 @@ export default component$(() => {
                     class="flex items-center gap-2 group/link"
                   >
                     <h3 class="text-lg font-semibold text-primary-800 dark:text-primary-200 transition-colors duration-200 ease-in-out">
-                      {partner.name}
+                      <E scope="community" text={partner.name} />
                     </h3>
                   </a>
                   <a

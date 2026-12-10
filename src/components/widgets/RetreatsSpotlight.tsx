@@ -61,19 +61,15 @@ export default component$(() => {
 
       {!loaded.value ? (
         <div class="flex items-center justify-center min-h-[300px]">
-          <p class="text-primary-700 dark:text-primary-300 text-lg">Loading retreats...</p>
+          <p class="text-primary-700 dark:text-primary-300 text-lg"><E id="retreatsspotlight.loading-retreats" text={"Loading retreats..."} /></p>
         </div>
       ) : retreats.value.length === 0 ? (
         <div class="mx-auto max-w-2xl rounded-2xl border border-dashed border-primary-300 dark:border-primary-700 bg-white/60 dark:bg-gray-800/40 px-7 py-12 text-center">
-          <p class="font-serif text-2xl text-primary-800 dark:text-primary-100">
-            No retreats are on the calendar just yet
+          <p class="font-serif text-2xl text-primary-800 dark:text-primary-100"><E id="retreatsspotlight.no-retreats-are-on-the" text={"No retreats are on the calendar just yet"} />
           </p>
-          <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300">
-            New dates are added through the seasons. Ask to be told when the next
-            one opens, and we will be in touch.
+          <p class="mx-auto mt-3 max-w-md leading-7 text-primary-600 dark:text-primary-300"><E id="retreatsspotlight.new-dates-are-added-through" text={"New dates are added through the seasons. Ask to be told when the next one opens, and we will be in touch."} />
           </p>
-          <a href="/retreats/register" class={`mt-6 ${bookButtonClass}`}>
-            Ask to be notified
+          <a href="/retreats/register" class={`mt-6 ${bookButtonClass}`}><E id="retreatsspotlight.ask-to-be-notified" text={"Ask to be notified"} />
             <LuArrowRight class="h-4 w-4" />
           </a>
         </div>
@@ -125,8 +121,7 @@ export default component$(() => {
                       target={retreat.url?.startsWith("http") ? "_blank" : undefined}
                       rel={retreat.url?.startsWith("http") ? "noopener noreferrer" : undefined}
                       class={bookButtonClass}
-                    >
-                      Reserve a place
+                    ><E id="retreatsspotlight.reserve-a-place" text={"Reserve a place"} />
                       <LuArrowRight class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                     </a>
                   </div>

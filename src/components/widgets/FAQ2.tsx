@@ -1,3 +1,4 @@
+import { E } from "~/components/edit/E";
 import { component$, useSignal, $, useVisibleTask$ } from "@builder.io/qwik";
 import { routeLoader$ } from "@builder.io/qwik-city";
 import { tursoClient } from "~/lib/turso";
@@ -87,11 +88,10 @@ export default component$(() => {
       <section class="relative overflow-hidden py-12 md:py-16">
         <div class="relative max-w-5xl mx-auto px-5 sm:px-6 text-center">
           <h2 class="!text-5xl md:text-6xl font-bold mb-6">
-            <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-secondary-800 bg-clip-text text-transparent">
-              Frequently Asked Questions
+            <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-secondary-800 bg-clip-text text-transparent"><E id="faq2.frequently-asked-questions" text={"Frequently Asked Questions"} />
             </span>
           </h2>
-          <p class="text-primary-700 dark:text-primary-300">Loading FAQs...</p>
+          <p class="text-primary-700 dark:text-primary-300"><E id="faq2.loading-faqs" text={"Loading FAQs..."} /></p>
         </div>
       </section>
     );
@@ -103,8 +103,7 @@ export default component$(() => {
         {/* Section Header */}
         <div class="text-center mb-12">
           <h2 class="!text-5xl md:text-6xl xdxd font-bold mb-6">
-            <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-secondary-800 bg-clip-text text-transparent">
-              Frequently Asked Questions
+            <span class="bg-gradient-to-r from-primary-600 via-tertiary-600 to-secondary-800 bg-clip-text text-transparent"><E id="faq2.frequently-asked-questions-2" text={"Frequently Asked Questions"} />
             </span>
           </h2>
         </div>
