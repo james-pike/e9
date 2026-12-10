@@ -20,9 +20,10 @@ export default component$(() => {
           class="absolute inset-y-0 right-0 hidden w-[67%] lg:block"
           style={{
             // Left fade only — each slide image carries its own top/bottom fade,
-            // aligned to that image's actual edges.
-            maskImage: "linear-gradient(to right, transparent 0%, black 28%)",
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 28%)",
+            // aligned to that image's actual edges. The fade is kept short
+            // so people at a photo's left edge aren't washed out.
+            maskImage: "linear-gradient(to right, transparent 0%, black 17%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 17%)",
           }}
           aria-hidden="true"
         >
