@@ -221,7 +221,7 @@ export default component$(() => {
               />
               <div class="flex flex-col md:flex-row md:items-center md:gap-0">
                <a href="mailto:james@webdev.ca?subject=web%20design%20services"><span class="block underline md:hidden mb-1">web design by James</span></a> 
-                <span class="block">© 2025 earthen vessels · All rights reserved.</span>
+                <span class="block">© 2026 earthen vessels · All rights reserved.</span>
               </div>
             </div>
           </div>

@@ -88,7 +88,6 @@ export default component$(() => {
         href: "/offerings",
         items: [
           { text: "Classes & Workshops", href: "/offerings", icon: LuCalendarDays },
-          { text: "Monthly Calendars", href: "/offerings#calendars", icon: LuCalendarDays },
           { text: "Corporate Events", href: "/offerings#events", icon: LuBuilding2 },
           { text: "Private Events", href: "/offerings#events", icon: LuPartyPopper },
           { text: "Gift Cards", href: "https://bookeo.com/earthenvessels/buyvoucher", icon: LuGift },

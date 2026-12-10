@@ -162,49 +162,6 @@ export default component$(() => {
           </Carousel.Root>
         )}
 
-        {/* Calendar Section */}
-        <div id="calendars" class="text-center mt-12 mb-28 scroll-mt-24">
-          <p class="text-xl md:text-2xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto mb-8">
-            Monthly Calendars
-          </p>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {/* October Calendar */}
-            <a
-              href="/images/October.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden"
-            >
-              <div class="w-full aspect-video overflow-hidden relative bg-white">
-                <img
-                  src="/images/October.jpg"
-                  alt="October Calendar"
-                  class="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </a>
-
-            {/* November Calendar */}
-            <a
-              href="/images/November.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group backdrop-blur-sm border-2 rounded-2xl transition-all duration-300 ease-in-out shadow-md hover:shadow-xl hover:border-secondary-200 hover:bg-white/45 cursor-pointer bg-white/35 border-primary-200 dark:border-secondary-700 overflow-hidden"
-            >
-              <div class="w-full aspect-video overflow-hidden relative bg-white">
-                <img
-                  src="/images/November.jpg"
-                  alt="November Calendar"
-                  class="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </a>
-          </div>
-        </div>
-
         {/* Events Section */}
         <div id="events" class="text-center mt-12 mb-12">
           <p class="text-xl md:text-2xl text-primary-700 dark:text-primary-300 max-w-3xl mx-auto mb-8">
