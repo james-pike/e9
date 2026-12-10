@@ -14,7 +14,10 @@ export default component$(() => {
           column widths are set in cqw (percent of the cover's width), so the
           text keeps the same proportion to the empty area left of the photo at
           any window size or browser zoom instead of creeping over the photo. */}
-      <div class="relative overflow-hidden lg:h-[30rem]" style={{ containerType: "inline-size" }}>
+      {/* Height: 30rem on a normal desktop, but on short screens (small
+          laptops) it shrinks with the window — down to 22rem — so part of the
+          mural below still shows above the fold. */}
+      <div class="relative overflow-hidden lg:h-[clamp(22rem,calc(100svh-16rem),30rem)]" style={{ containerType: "inline-size" }}>
         {/* Desktop: full-bleed background carousel, faded toward the message on the left */}
         <div
           class="absolute inset-y-0 right-0 hidden w-[67%] lg:block"
