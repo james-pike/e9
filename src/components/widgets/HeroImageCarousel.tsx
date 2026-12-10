@@ -31,9 +31,10 @@ export default component$((props: { fill?: boolean }) => {
     cleanup(() => clearInterval(id));
   }, { strategy: 'document-ready' });
 
-  // Non-fill (mobile framed): fixed height box. Fill (desktop background): fills
-  // its full-height parent layer.
-  const heightClass = 'h-72 sm:h-96 lg:h-[26rem]';
+  // Non-fill (mobile/tablet framed): a 16:9 box that scales with the screen
+  // width, so photos fill the frame instead of letterboxing. Fill (desktop
+  // background): fills its full-height parent layer.
+  const heightClass = 'aspect-video';
 
   return (
     <div
@@ -60,7 +61,7 @@ export default component$((props: { fill?: boolean }) => {
           ? image.contain
             ? 'absolute inset-x-0 top-1/2 h-auto w-full -translate-y-1/2'
             : 'absolute inset-0 h-full w-full object-cover object-center'
-          : `absolute inset-0 h-full w-full object-center ${image.contain ? 'object-contain' : 'object-cover'}`;
+          : 'absolute inset-0 h-full w-full object-cover object-center';
         const verticalMask = image.contain
           ? 'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)'
           : 'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)';

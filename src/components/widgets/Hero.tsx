@@ -35,7 +35,7 @@ export default component$(() => {
               <img
                 src="/images/logo22.svg"
                 alt="earthen vessels logo"
-                class="mx-auto mb-4 h-48 w-auto md:h-32 lg:hidden"
+                class="mx-auto mb-4 h-36 w-auto md:h-32 lg:hidden"
               />
 
               <h1 class="-mx-3 px-3 text-5.5xl font-bold tracking-tight lg:text-7xl">
@@ -100,7 +100,10 @@ export default component$(() => {
           alt="Hand-painted turtle mural"
           width="1920"
           height="1440"
-          class="h-56 w-full object-cover sm:h-64 lg:h-[24rem]"
+          // Below lg the band's height follows its width (aspect ratio) so the
+          // crop stays the same on every phone/tablet: phones show nearly the
+          // whole wall, tablets trim more sky and road. Desktop keeps 24rem.
+          class="aspect-[16/9] w-full object-cover sm:aspect-[5/2] lg:aspect-auto lg:h-[24rem]"
           style={{
             // Bias the crop upward so the lead turtle's head isn't clipped.
             objectPosition: "center 42%",
