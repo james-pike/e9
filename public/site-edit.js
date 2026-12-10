@@ -89,12 +89,18 @@
 
   function save() {
     var changes = {};
+    var originals = {}; // wording before any edit, for the log
     var empty = false;
-    Object.keys(dirty).forEach(function (id) { if (!dirty[id]) empty = true; changes[id] = dirty[id]; });
+    Object.keys(dirty).forEach(function (id) {
+      if (!dirty[id]) empty = true;
+      changes[id] = dirty[id];
+      var el = nodes(id)[0];
+      if (el) originals[id] = el.getAttribute("data-edit-original");
+    });
     if (empty) { refreshBar("Text can't be left empty — type something or press Discard"); return; }
     saveButton.disabled = true;
     refreshBar("Saving…");
-    post("save", { changes: changes }).then(function (result) {
+    post("save", { changes: changes, originals: originals, page: location.pathname }).then(function (result) {
       if (!result.ok) {
         saveButton.disabled = false;
         refreshBar(result.data.error || "Couldn't save. Check your connection and try again.");
@@ -262,8 +268,52 @@
     });
   }
 
+  // ---- edit log page (/log) ----
+  function cell(row, text, className) {
+    var td = document.createElement("td");
+    td.textContent = text;
+    if (className) td.className = className;
+    row.appendChild(td);
+    return td;
+  }
+  function showLog() {
+    var box = document.getElementById("ev-edit-log");
+    if (!box || box.getAttribute("data-wired")) return;
+    box.setAttribute("data-wired", "1");
+    var message = document.getElementById("ev-edit-log-message");
+    fetch(API + "log?t=" + Date.now(), { credentials: "same-origin" }).then(function (r) {
+      return r.json().then(function (data) { return { status: r.status, data: data }; });
+    }).then(function (result) {
+      if (result.status === 401) { message.innerHTML = 'Sign in to see the edit log. <a href="/edit" style="text-decoration:underline">Go to sign in</a>'; return; }
+      var entries = (result.data && result.data.entries) || [];
+      if (!entries.length) { message.textContent = "No edits have been saved yet."; return; }
+      message.textContent = entries.length === 1 ? "1 edit, newest first." : entries.length + " edits, newest first.";
+      var body = box.querySelector("tbody");
+      entries.forEach(function (entry) {
+        var row = document.createElement("tr");
+        var when = new Date(entry.at);
+        cell(row, isNaN(when) ? entry.at : when.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }), "ev-log-when");
+        var where = cell(row, "", "ev-log-where");
+        var id = document.createElement("div");
+        id.textContent = entry.textId;
+        where.appendChild(id);
+        if (entry.page) {
+          var link = document.createElement("a");
+          link.href = entry.page;
+          link.textContent = "on " + entry.page;
+          where.appendChild(link);
+        }
+        cell(row, entry.before === null ? "(not recorded)" : entry.before, entry.before === null ? "ev-log-muted" : "");
+        cell(row, entry.after === null ? "(put back to the original wording)" : entry.after, entry.after === null ? "ev-log-muted" : "");
+        body.appendChild(row);
+      });
+      box.querySelector("table").hidden = false;
+    }).catch(function () { message.textContent = "Couldn't load the log. Check your connection and reload."; });
+  }
+
   function start() {
     wireSignIn();
+    showLog();
     sync();
     loadSaved();
     if (flagged()) {
@@ -280,7 +330,7 @@
     new MutationObserver(function () {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(function () { queued = false; wireSignIn(); sync(); });
+      requestAnimationFrame(function () { queued = false; wireSignIn(); showLog(); sync(); });
     }).observe(document.body, { childList: true, subtree: true });
   }
 

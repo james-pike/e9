@@ -12,6 +12,7 @@
 //   POST login     { password } → sets the session cookie
 //   POST logout    clears it
 //   POST save      { changes: { id: value | null } } — null removes an override
+//   GET  log       the history of saved edits, newest first (editor only)
 //
 // Edits are plain text. They are stored as text and rendered as text, never as
 // HTML, so a saved value cannot inject markup into the page.
@@ -35,6 +36,13 @@ const ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 
 const CREATE_TABLE =
   "CREATE TABLE IF NOT EXISTS site_text (id TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)";
+
+// One row per saved change, so edits can be traced and wording recovered.
+// old_value is what the text said before (null if that isn't known); new_value
+// is null when an edit was removed and the text went back to the original.
+const CREATE_LOG =
+  "CREATE TABLE IF NOT EXISTS site_text_log (id INTEGER PRIMARY KEY AUTOINCREMENT, text_id TEXT NOT NULL, page TEXT, old_value TEXT, new_value TEXT, changed_at TEXT NOT NULL)";
+const LOG_LIMIT = 500;
 
 /** Every saved override. A missing table (nothing saved yet) reads as empty. */
 export async function readSiteText(db: EditDb | null): Promise<Record<string, string>> {
@@ -118,6 +126,28 @@ export async function handleEditRequest(request: Request, action: string, settin
     return json({ editor: await isEditor(request, password), configured: Boolean(password && db) });
   }
 
+  if (method === "GET" && action === "log") {
+    if (!(await isEditor(request, password))) return json({ error: "Please sign in to see the edit log." }, 401);
+    if (!db) return json({ entries: [] });
+    try {
+      const result = await db.execute({
+        sql: "SELECT id, text_id, page, old_value, new_value, changed_at FROM site_text_log ORDER BY id DESC LIMIT ?",
+        args: [LOG_LIMIT],
+      });
+      const entries = Array.from(result.rows).map((row) => ({
+        id: Number(row.id),
+        textId: String(row.text_id),
+        page: row.page == null ? null : String(row.page),
+        before: row.old_value == null ? null : String(row.old_value),
+        after: row.new_value == null ? null : String(row.new_value),
+        at: String(row.changed_at),
+      }));
+      return json({ entries });
+    } catch {
+      return json({ entries: [] }); // no edits saved yet
+    }
+  }
+
   if (method !== "POST") return json({ error: "Not found" }, 404);
   if (!isSameSite(request)) return json({ error: "Request refused" }, 403);
 
@@ -158,8 +188,20 @@ export async function handleEditRequest(request: Request, action: string, settin
       }
     }
     await db.execute({ sql: CREATE_TABLE, args: [] });
+    await db.execute({ sql: CREATE_LOG, args: [] });
     const now = new Date().toISOString();
+    // For the log: the page the edit was made on, and the wording the editor's
+    // browser showed before typing (used when the text had never been edited).
+    const page = typeof body?.page === "string" ? body.page.slice(0, 200) : null;
+    const originals = body?.originals && typeof body.originals === "object" ? (body.originals as Record<string, unknown>) : {};
     for (const [id, value] of entries) {
+      const existing = await db.execute({ sql: "SELECT value FROM site_text WHERE id = ?", args: [id] });
+      const original = typeof originals[id] === "string" ? (originals[id] as string).slice(0, MAX_TEXT) : null;
+      const before = existing.rows.length ? String(existing.rows[0].value) : original;
+      await db.execute({
+        sql: "INSERT INTO site_text_log (text_id, page, old_value, new_value, changed_at) VALUES (?, ?, ?, ?, ?)",
+        args: [id, page, before, value === null ? null : (value as string).trim(), now],
+      });
       if (value === null) await db.execute({ sql: "DELETE FROM site_text WHERE id = ?", args: [id] });
       else {
         await db.execute({
