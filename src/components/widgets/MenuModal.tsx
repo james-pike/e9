@@ -157,8 +157,6 @@ export default component$(() => {
       hasSubmenu: true,
       subitems: [
         { title: "Classes & Workshops", href: "/offerings" },
-                // Monthly Calendars hidden for now
-                // { title: "Monthly Calendars", href: "/offerings#calendars" },
                 { title: "Corporate Events", href: "/offerings#events" },
                                 { title: "Private Events", href: "/offerings#private-events" },
 
