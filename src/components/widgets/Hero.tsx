@@ -71,7 +71,7 @@ export default component$(() => {
                   href="https://bookeo.com/earthenvessels"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group inline-flex w-full items-center justify-center gap-2 rounded-[1.25rem] bg-gradient-to-br from-primary-400 to-primary-500 px-8 py-3.5 text-lg font-semibold text-white shadow-md ring-1 ring-inset ring-white/15 transition-all duration-200 hover:from-primary-500 hover:to-primary-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-primary-50 sm:w-auto"
+                  class="group inline-flex w-full items-center justify-center gap-2 rounded-[1.25rem] bg-gradient-to-br from-primary-400 to-primary-500 px-7 py-3 text-[1.0625rem] font-semibold text-white shadow-md ring-1 ring-inset ring-white/15 transition-all duration-200 hover:from-primary-500 hover:to-primary-600 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 focus:ring-offset-primary-50 sm:w-auto"
                   aria-label="Book a class"
                 >
                   Book a Class
